@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Whether</title>
+    <!-- ホーム画面に追加して全画面アプリとして開くための設定 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Whether" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e9eff8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1220" />
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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qN9EK5XqSXc/9shvUbFy2FU/8Sal73kPP/SLSCRqLaEUIpsrbNrS4QQbLsNgmB2lutKZrZ3dSkoGjNbxeOKvf3li3Zo3KneoutrisMbjf++5fd3a1aFw2F6XtLU77euK5DJNHpiJaGtXunflQtqYO2/9DvevBlxuapBDKoTo7ur4+d1L7G2a2phMtiCCkywjwoAgyhdc1/Vsib2nH/vjC889JYSoXJX02kRIhRA/+/H/LHvlxXgy6RZd1/OIKJDGyBCR1rpQdJWShWL+pm9fXelPrIE4rGOR6Ul/6T8vYIZUKgiojx5f+43N0677yueXv/qSkLKiXVebrVFjjJBy6ct/++/LL00kkyHHMUMFAQMGwMbMmDHrzluv//lPlsjKX7tRyydia58tOv1jiz9x5Zq162pYjXVC4HnerFmzXnj011W7TbLGw9Xq45j3feCMC6/IZdJBUYbh0NqPJ+uf+b9f3Xb9lVW7Z7T2d6tKpf700P8+/affpBqb/aDWz1Bo34/FkxvXrvzRzddQFW+grX06ltFaSPnTJd9a+uJf6htbtO8bY4a6VHQqwsy+78USyUy6a8m3Pu+5RapiBHlceIFExMyxePL8z3zlwMPf7Xme5xa01uOicTWCbWa5E4pEomtXv7bkW194c9WyKle4Hi/9b/UB4J3HnHTkcYtmts6NJ1Pg8dPAqsLMRKJYyG3dtP6Fp//v4fvvLuQrtfU6AuOo72343EqksXl6y4zWKbu+ZUAIme7aunn9GisIIsE85aNBQshgk6U/NeyQcfoYShkNUxtmBNYiICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBgCvD/M6USoBCFop8AAAAASUVORK5CYII=" />
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAenklEQVR4nO2deZxdRZXHf6eq7ttfv14TsnRoAkgkDAiETSagCIzIFlRUEAnLjKzjNo4DigqMCm4ICghOEBAREUdFARcckR0BUUBIAklIyE7S2+u33nurzvxRrzud3tKdvKWX+/30H6R5/V69ur86derUqVNAQEBAQEBAQEBAQEBAQEBAwOSAat2AnUEICAIAwzCm1q0JGD8IMdI/A8rIBLMcRGDGgrni+H+SAP7wsn5+lbG/DJjS2Knkmg+F9N1xvjfB9yb03fFrPhTq+18B5WXCdKoU0AanHqx+dVkkm2bfAIASiNfRomsL9//Vty8IKCMTbMZevFCxD23gSDgS2oB9LF6oat2uycmEEYf1KmIhEEC99o4IBERD214QUEYmjDgserACBH73okawbKkAE6xHB7hIRIDPz682CCxHBZhg4hgSR9a6BZOUySCOwGZUiMkgjoAKEYgjYFgqIg5BkGLbgnMiQgQppnrgtczhIxt4MAww0BvWnHDYZttlsyDwVHVryikOApjBwLyZYkYjLVtnNnbxhNsVI4I2mFFP82aLjR28bIOB/Wq1blj1KZs47CTSGKMbFoc+eJiKKOrM8bcfcL96v6cEtClP59oEDsMg3vbPcj02AqSAb/CFU53/OCnUEKOCzz//i//JO93OHNPUsx9lE4cgaIPrPxY663gns5V7PI4ofGVxuDuHGx/2HAlPl+FTYiGIGCUN23goMygCVSbHSUl4Gpce53xlcTjfzT15JuCs4x02OPuWohRDxWcnNeXxuISAMZg3U/z9mqjnl7Y/DIMZ8Sj+9dbi7Y/5SsLfBX1Yw37AHNGYJK1LhooZUuBva0xXdlfnL9u8c49SSy4IZ/MggqDSLOkovOPy/LINxn7NqUN5LIeVWGsThRVcr7TNYV25QhE/vCgMYBf1YZ/7i28O+3DKoowfXhTO5SGoJD4iGIOwQmsTLdswcfIbykR5xGEYAF5ZZ7qyHHZIm9Ii0I7mbL48+gC2PbbtPn3X3I7+ysjmAd72EYahJLqy/Mo6g96vOXUoz3RtzfuGTv7mg340RczbxjER0KuPc49Svobaha0Qw9Bm4E+FlGG/RTRF33zQ39DJUkw5h7ScllIIMOPS45zrF4cKRfD2HQ1CPIrzvl8G/6NcjKwMIkTC+NSd7o0Pe3Z+mWqUeRoVBMM492j1wwuH6O7++thp/5EwsNU79z420jWcMkpNvaV4+6O+/VJTkPL7WHbVOtwULgiRMC5c4t7+qGd4VJ1u1z7bDqoM+hPriPStj0ajFbvuWLxQ3XHxDkRcrkX4RKQiDvhw5poA10cyTu1ps99/5bf0MEYc94IgCP729lwIpGJkTEk0BY/z7nYvkAIY0Uu1NuOoefLRr0Qz3Yx+yevjc/qrFZVanQ3QBzMkwdeIRtCR5ROuLbyw2oxgrqUomQH7VnvvJg7ZU+w/R+w3U7TU0cxG0hoECIHuHFa3m7Vb+aW15pnX9SvrTM7t9yZDScSqKhair58Ruvh9TrqbrY8cKGMAFVy6Dwge+D5iUXRm+b1WGcMElPqmDwD7zxFnHqlO2F/uOV3EYwQCNNiw529ruCRIRRAAwSvymq382FJ9z9P+I69qu+c35OZf317JTeeELz7RSXexEKBAGdtT2bhO/7CjYerIGGszhuv6vgd57H7yP050jn67jEbJuFz04Btw765vv0ZzaZuFwYAUCCuoMBmP/77GfPf33k+e9D1dWkYNmL+sH6MNbjonfPH7nJ40J+OBMraj4kE/29Hnv0t96cOhU68t/H3N0MroMxj7zhLXnBE65UAFQq7AvoGwgmCbB0ClVIs+7EacNQRETKUQXDwMcujFlfqyn7q/e0ljKBPSTx+hi08KnXND4c7HA2VsoxoRYetbNMaoI8dDziZ9j+2KRaHLT3ViEcpk2VqC0oOXUkRCFAlR2CEhyFG90wKx1uxr9nzOu1x02dMAQwi7rklEIATufsL/xJ1uR5aH1If1l498m3x8uZ6gCSgVokrbBTaqMaQHap/H9BTd9vHwiYeofIZ90ysLgoiFRSJG0TApWXqSdhax9M001ovQxuRdk82bTB7GWIkwI5mkpW+a824tPrNCj2AYpmw8Yziqt5c0ZNTLPqqD2sSvPhtpbRLpDEsJYgZDxCOyIUmRUOkv7Q7pcO3t+1+CAGLXM90Znc7BMCT5PuIRaMaFS4Z2KezCJ7AZA6jlRqO1GQe1id9dFmlKiJ48OwrQhkKObE6JeBSwUesxDmcuxcW46Or2tMnkIYU2UBLRSMnlDKaP0VAzcVjn4+A28dvLIg1xyhftVGJEMqZaGqAkfA/sAwAJkAIJ8BifpyAwdEeP7kwDZLDdYjXQxw6pjThsHk1LHf31q9GZDZTNQ0qAWTanZEMd/AIMI5SkcCNIspeF2wldhAyBxr43KoXJ5P3NnTCGQTbMdcx/Fx55NXA/d0BtxGFjl7/5bOTEBSrdw0oCzKqlQdTH4eYosQea3kHR6VAxgGA8uN3cs5LbX4AuQoTGNtEwoATni96Gdhg2jFAIm7t4wRX5t9IcOKEjUINDTXa8XnZK6MTDVLqHlQKMkc0pUR+H59G0I6ntNKrbCzIC48G4ABBupOlHirYPItIC441N0wT4hiIhZ0YTACFQKKJ1mvjhv4WHTB0K6KPa4rCLgr13E188zcllWEpAG5GMyfo6uDlqOYR2OxrGg58HG/SFQ9mHl0VkmpizCE6i5IuMHgI0Uywsm+tgjJJI9/CJh6kz3qm02S6iFtCfqncMA8C3zwxFI6Q1iJlCjmppgC4gsQdNOxx+D0CgAQ0jkIAuwEnSjGMw0qJ2GAjQRtYnRDIGw0KgmOevfSjUlCDDgf0YmqqKw+61HjVPnrRAZnJsh6xsTkFKMFPTOwA5kj9BAqZAyTaKzYJxd8ZhYlbNKSghgKKLOTPFBe9xbHQuYDBVFYddZ1x2sgMiBmBYxCIiHoX24NRRZBrY20GTmEEK8Vaw3pnxbgClZCoBZilRzPElx6qmBBkTGI8hqJ44hCjtq71rvsznWRJAkI1JgMA+hRvgxME72vIiAhtEpoHkzqQHEsBGpuJwJDGKHmZOE6cerBiB5zEEVRQHAcDHjlTRGPkGMCyiEQqHShtxJMbQGLELJyoMIKWsi4MNEYzG2QuVmJL5wzukeuLQGo7EvxwgtWsPM7JIRkt7aRDs50blRthsLa8HvLMzAQEwIhGBEJJQLPKCPWjP6cIEnscgqiQOe/qtrUXsM0O4HgQDSopoqBQRFwrFTna7QaMwCQTk1u/SqXcDcpQIh2DY14jHxeF7SQT1CAcxhv4QBCVH9TN4SNt+P3wvGYuRrwFmEXKgVG9WhoAuoGclZGhEt4MhFLwMZ9ZAhMa81dLvbUCCYuGSi0xYuI/AMKnOUuzgRwkoOTmFNdrJ24aZza6ddD2oTTDZ/2aKhkunCQhgAxnm9hcouQci06ELg+Icve8hQrzxEXg9EOGdNx4EgG0ygACMj/1mC0cOTHO3jH7zZfIdsx6VOKwy2prplAWqLkL2gQ4JAyGFOx7zV2/ZLrncDvK9dyMyNjWHKOwA/d9IQBfN+ofF7ougEjD9TszZ7B6hIELc/lfufHmXlFFqEIuQgpBkjO/znGaKONRTGHhUX0kctqd0ZMnVGZL9ZouGBP3u7/7zb0y2+xt2LA47ID5yhPr++eH6OtpBcJKBCJ5Yrldv6fU17fITiDg0o763egIRDVw7MkQIha1m1T004z2U3AMkwQbgkhXxMrzxkfIow0JEkthAG9RFMbOBlm/kvqx0+5iTYXrgP8P1SYI//LeWBIGrPuh8437v8p+5k2knbwfiEAQ2aGsRt54XioXR1cUju/SGkSjCHbT1wYxoCLMbSWsmAEKQGhyoYAgHfo7f/DXHZ1G8FdFpIAWvB7n1nFmzq7PJ9h9l20Curw0lYzS7kZZv3CbovldlCogoeMOH3AwzM5TAZaeHnllpJtP9DTsSh4CvsehgWZcS3V0c2pGhsTULhuxH5tGcK2SQAgHZdZx5EyQAAgyYIRzIcKWs9vBtEwQhIIZfONvR4msYH4sXqvv/OsZNwXHMqHyORIRGmHTHwKjeoeR4bks6tfnDbCo7n+/at7MmJza57m/YwQrMTp+/f0nDZynga2gDX+/gZ8jeIRpT8S4uORywqcUVNtPDt21wOZAhf3wNEcaDf59U9zfswHIYAyHw3Cr99V97l50egmcTq4b/AwYiGDz7EOD56MpyU5IYIGNYG5Ij7sFWFAKMYW0AEoSii+5c/yMPva8ipGIUjVN0hA1B+zdhPPyc/4NHPFupcnKw42nFGAjC5fe6z640H12oIhLPrjTDfX+7lF2xebvj83ZPPFPk1Vt4n9nERQaYtRng/VUbZtaGCY5ER4ZXbBriyL/n4/cv+akY+Xr4aYfAjN+9pL//R8/XQ5/AmKCMyuewgY1fPu//8vkxeFv9V3RWB+s6GMKGLZhdH7EIePiYSUUhYl/DGAakxOZuLvrbNcQ+4EyRP/Td4pjeeNIoA6MPn3NvIHk0QfTBjr39zQur+wwOcb5YM2UwADIFD8YwQyp6db0peCyGymwvrVZoxB8BJSZhrcEx7H33TSU7EUS3VuSZldorsBQAkyl6pRmr+kONAGbOF2BP6BOeet0AQy9W+w5pjwRjsrgZ21Elx9qOyGXrec1WDikwAb5vCm5tErAI8LXJuyCSAn6Rn3pNY+pVktwh1ROHFMi5/OhS7YRJG4BhMnmg6j4pAyR0vgitDSESolfXm3+sM4TJtm2261R7Sf7jJ33tsSBAkMnk2fVR5RvaCDDGdGUAMgbSwc+e0a4/2jRBGkSFm1tLqpgJZkCEJ5brl1abaJgMA4Z1d7aqp+4YEGSyBXY9CHIkMhnzk6d9DDenEAkhpJRSKiGEEIIHYX8vpZJSCiEmk1yqajlsacDrfutJB2yfUzrLRa96CXoEGNadPQB8g2iM7nlKv/GWsWcmtr2KyCoCzMYYrbXWvjHGGBOOROpS9YlkKplMJetS8UTS/l5rX2ttjGFmK6dJoJKqfgFbZ0VJPHt1dP4cWSiyYBbxiJrRVI34AANS6I60bk+zKEXgDvp8/vVNhnrzdOzQ17q0HpNSzdljz7a5e+89b7958w9QypnV2hZPJm0QkIi09t9YsZwZb6xc9vrSf6xasXzVimWFfM7+uRASgNnpFKlaU2112+3s98yXf7wi0pMtlV2QTSnZWAdtKtscQSZX9DdsBZGnkaqnK+9xr/qFa5skhABgjAEQTyQPOvSfjz72hPn7Hzx7zh7xRFJKpX2fwZ7nmm03eoAIoXAEgFKKDRcKuY3r1y5f+vITj/z+2af+/NamDbB2SIg+wU0gamD67MO466LwWe/urQHKrGY2i3gEfsX0QQSt3bVboI1mRCO0YqM+7EuFTIFB26zF3L3nnXTaGce899TW3edKKYvFolssaK0BJhDIJhZuB7O9D5sBEkKEQuFwOAKi9i2bn3jk9w/df++zT/0ZJU9WTCwrUgNx2MklFaOnrozutZvIF1kKgMiZ2USRcPnthy30Y4y3oZ2LLhMBUBILryo8t0o7Snq+BrDg8KM+cvYFhxxxVENTczabcYsFZggiGuMeKzNb8+M4TjyRLBYLL73w7P333fXAL34CQEpp/ZKyfsNKUaPiLQLG4JC58smrIr4PbSDAEMKZ0USxcJm3NQWxr/2NHVwoQghPI9VAl95avOlh31Hk+aZ197nnXPDpk95/ZigczvSkte+LcriTzGyMFiRi8YRynCce+cMdt173/DOPAxBCmIkQVKmZR20nl3MWqtu3laZngGRTnaxPgHu3+3b5Y0wmr9/qYl9DkK9RV083P+hd+iMfRjNw+kf/9aJPX9HUMq27s8MwS1n+qIsxhtkk6+qN1j/90S23fOer2WxGSjn+vZBaLrcG10cXBGgj6mKyOUWOKt20M9Y2cm95QGN0Z49duDKRr5Gqp5sf9C65wwd0U/O0L37te+/+l5MzPWnXdZUq8xW7A9BaC6JUQ9NrS1+++vJLXv7bc0IIM6qdm5pRPXEMWaa+vz48D/kilC0oqKRIJWQqbqsz7KDOpIV7S94Tgdlkcrozw0UXQhgDEojX0c0PlJRx6DuP/tK1N81qbevu7CjLJDJKfN+PxxO+791w7RfvvesHfVG16nz6WKlSp4x8QYI2OHa+vO2C8JxpIt3D0m5/syFHiWRMJKIUcrZVqB3clTbJVBCY2dOcK+h0lgue1YqnkYzC1fjc3e73/sCAf8oHPvrlb3zfLRaLhbyssMEYjDFakGxoar5ryXe/fuVnhZQ8Xl3UaojDPv6F+8gnX9M2UXlAV9gX7JaiJf8WPvFQ5eU576K3Wi1DCAqHRCxMEUdYlUjRe7ykdPEwe9oUXc4XTd6F1n1F0JVALEFL15jzf1B8+nUA+uQPfPSqb3w/m80YY0SNsj2ZWWvd3DLtx7fdOJ71UaXC+IsXqjs+Gbn5AfeSO9z+d6n00XfWY/FCdeUHQ20zhJvnglfKpin9gSBIUap9XkpMJ/Y1a126GZAIRAYwDEcgGqdslr/9kPftB710XvRXBhsz1jVq2dG+39Snj3E5v1RWHP1dip4sknV080PeJXcUh9RH3z3CLUm66Djn48eoWS0CPnJFtropVTkHE2//Z0R2tmFAEiIORAg9Gf7p0/71v/VeXW9ISDb65PefedU3b8lmM8xmcCyrJlh93LXke9+8+nPjMIpaQXEMXowYU1pJXnJHEdh2I05/+kzItDo65WB11kK1oE3EYwQAGq4Pw2SYiMgONMEe2ChJjgIIBRcr3pI/f07f9xfz6loNmFBIuq6/4PCFP7j7wXGlDIvvedNnzPrm1Z+7/ZbrpFLaH0dnoioljuGuefM16lJ080Pef93j5ly2w31gm3qvQbHsO0scspdcuI+a36raGk2I3KjjeS4cB0LAlU3kRDZ36eUbzZOvmSeX+4++1DXgDRubWu765Z8bW6a5xWKt/IxhYTbMsVj8orNPef6Zx4WUZtzYj4qIY+Q7ngEkUnT0FfnHlo1UYNpKxDAxE3pzNJNhHDS/9YgF++y1z/7z5h+QStVlVSs7demc7sqxNiThv7V+hfELS//x0vKl/1i98rUN69+89obb33X8Sd2dHdVfm4wGY0w4HGnfsvmsRUd3dXUA4PERPy2/OEa4OrTvhr1zbi7e+bi/w4IW/YfRXm/b5/CFxx1x9Alte+8bSzQ6IUdrzcyCXRgtJSlhj/OT44RBJKUyRqe7u7Zu2TRjZqvv++M5wUL7fkNT86/u/dGXP3fh+DEeZe6v0V86PPJRdCJBBGOMcpx3HnXsB844b8HhCxPJOt/z3GJea5+NAREBbB2IftMTswHbX5BSSinHdYvjWRkWrXWqvuEzF3zkkT88ME70Uc4uK9d15X37Dse977TzLv7sPvvuz8bkclmtfSIxxsxNZsb4VwYAY0w0Flv52tKzT3uXrzXGwcq2bN6ZjY5ffkrouxeW1iY7oYy+vJjW3ed+5wf3Xvu9O/d8277p7q5MJg3AJnKO8UlPmBxgIUQuk9l3vwPPOOdirl2Arj/l6Th7QHRmA73y9WjYKd3PaBmDMoSwjpjdKW1obE53d9oU37I0cvzDzE4otHXzptNPOLRYKKCUQ1QzytPvVgrzZ4v6OPl6O2WM8iZfIQQbk6xLffU7S754zffCkUh3d4eQcuooAwARFQuF2XPajjn+ZJvXXtv2lOfjrbzXtnPR33bM3F7eGQmPShnGmGQydcOS+049/WPtW97SWks5Hpedlcaeqln04XNIiEnicxgDKbBsg/nZ036iiZhh7zFJNtIn73Bvf8x3dqSMRDJ1w233HXTIkW9t3qgcZ6I4CmVHSJnNZvY/8NC3z38HEdU2MFM2w2VvLfnUXe6P/+ApB8koFXxccWfxxoc9JUbyM4wxybrUd2+776BDjuzs2Oo4oXI1aYJitI7FYu8+/iSttfb9SiSnjZJyDtC+vZJ5M8WMRlq2zmzsGljZc7vXE5EQoVD4pjt+efBh/9zZvlU5ThnbM1FhJiGKhfxP77zlvp/c1tXRTkLUZGVbZuttN0778npGjnTZeMZlV1330fMu2fLWJidQRi/22FxdKrXmjRW33vC1B35xD2qRllyRqd1erDd4U36710hptH7fog9/7fofdnW2T033cwRsQlAkEokn637z8x9f++XP9qS7qpyWXBu/z9rJxqaWex58KpGs81235qk34xMrkYbG5pWvvfqFT5+/7JUXq7mtX5tHYrMxPv6Jy6dPn+kWCoEyhoOIlFKd7Vt2n7v3jbf/ct78A+yxmip9enU+pj927pzTtufdv368+p8+QdG+H43Fe9Ldl5572rJXXqyO/1GLIUsE4Kzz/72uLjWuEp/GM1KpfC5bV99w3a33NDa1GOYqmNtqi4OEMFrPnrPHe085Pd2THp/ZN+MTqVQ2k54xs/WL19wobE5Dhan+jdQCwFHvOaG+vlF7XpU/faKjlNPV1XHsCYvOPPcSrXWl42PVFgcbQySOOuYE15sACTjjEClVurvz3Is+M3tOm6nwAYuqisMGy2fPadt3/4Py+XzVvO7JBBF5rtsybbezP/4pZq7oAKtuTTAhAPzTgYfUpeoDV3SnkUp1d3WecPKH2ububbSu3M5+dacVZgDz9j2AJlP5+FqgfT/V0HDS+8+EjShWhirfZc8A5rTtqcd3Lvj4x+7sH3vCabF4onKdWT1x2KhoOBxpmjbd135tCltPFojILRTmtM19x4LDUTHjUW3LEY5Epk2f6XleYDl2EWaWSh16xLuASqXXV30pyzzOzxdNFIjI97y9374fEVXohFwNwueBMMoCCeF6buvuc6OxuDGmEuOt6uFzIlvXN2DXMVrH4olkMgVUZMxVNwhG5HtepicthrwUKWAsEJHv+w0NTa1tc1EZt6N64rDhvFwuu3H9myEnVPO8+8lBX03cSlDdaYUIwMb1a2t+XGcyUblhVu1pBcDa1SuEUoHlKAtCCKUqlZhdgwjpvP0O1EGcY5dhZillT7r7rU3rURn7Ue29FSJqaGyeEJW/xz82iN7RvgWoyIW2VQ2fG2PiiWRr21zXC9LNd5W+vfs937YvKhNBr0GcQykncDjKBRFVLh+sBsM3mFPKS+X6s9r5vfZuvZFfYyMigcdaqmk8YkdU1HJUTxz2kWezmXVrVrW0HOG57uBvzcxSCCGlNtofoWrYFIABKYVSkhnamMH6YGalVGdH+9rVq1CZ1UpVLQcRad/v7uqwt3IO0RqlsvlCe2c6k8u7rl/T22BqDUMpGY9GGlOJVDJumA3zgP4QUuZz2Z6ebqAiq5XqikMIGLPsHy8ef+L7ByqdICDWb966aUuHr42oxrGMcQ55WufyxS2d3U31yTkzpikpdD99sDHhUHj1qtfyuWyFDsDVIAj2zBN/yueyAzwPAbFmw+a1G7cA5CglxOB7wacaEERKSSXE1o7062vW+9r0HzE22eeZx//EFTv9VlVxGK2JaNmrL656fXkkErUpKsyspNywpX3T1s6Q46DWJfTGFbZiS8hRPdn8qnWbqN9EK5XqSXc/9shvUbFy2FU/8Sal73kPP/SLSCRqLaEUIpsrbNrS4QQbLsNgmB2lutKZrZ3dSkoGjNbxeOKvf3li3Zo3KneoutrisMbjf++5fd3a1aFw2F6XtLU77euK5DJNHpiJaGtXunflQtqYO2/9DvevBlxuapBDKoTo7ur4+d1L7G2a2phMtiCCkywjwoAgyhdc1/Vsib2nH/vjC889JYSoXJX02kRIhRA/+/H/LHvlxXgy6RZd1/OIKJDGyBCR1rpQdJWShWL+pm9fXelPrIE4rGOR6Ul/6T8vYIZUKgiojx5f+43N0677yueXv/qSkLKiXVebrVFjjJBy6ct/++/LL00kkyHHMUMFAQMGwMbMmDHrzluv//lPlsjKX7tRyydia58tOv1jiz9x5Zq162pYjXVC4HnerFmzXnj011W7TbLGw9Xq45j3feCMC6/IZdJBUYbh0NqPJ+uf+b9f3Xb9lVW7Z7T2d6tKpf700P8+/affpBqb/aDWz1Bo34/FkxvXrvzRzddQFW+grX06ltFaSPnTJd9a+uJf6htbtO8bY4a6VHQqwsy+78USyUy6a8m3Pu+5RapiBHlceIFExMyxePL8z3zlwMPf7Xme5xa01uOicTWCbWa5E4pEomtXv7bkW194c9WyKle4Hi/9b/UB4J3HnHTkcYtmts6NJ1Pg8dPAqsLMRKJYyG3dtP6Fp//v4fvvLuQrtfU6AuOo72343EqksXl6y4zWKbu+ZUAIme7aunn9GisIIsE85aNBQshgk6U/NeyQcfoYShkNUxtmBNYiICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBgCvD/M6USoBCFop8AAAAASUVORK5CYII=" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #e9eff8;
+        --surface: #f7faff;
+        --surface-2: #dfe8f5;
+        --text: #14213a;
+        --dim: #5b6f8f;
+        --border: #c9d6ea;
+        --accent: #2563eb;
+        --on-accent: #ffffff;
+        --rain: #0284c7;
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1220;
+          --surface: #131c2e;
+          --surface-2: #1b2740;
+          --text: #e8eef7;
+          --dim: #8fa3bf;
+          --border: #26344f;
+          --accent: #38bdf8;
+          --on-accent: #06283d;
+          --rain: #7dd3fc;
+        }
+      }
+      * { box-sizing: border-box; }
+      /* No pull-to-refresh / loading gesture: stop overscroll from chaining.
+         Normal scrolling is otherwise untouched. */
+      html, body { overscroll-behavior-y: none; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP",
+          system-ui, sans-serif;
+        font-variant-numeric: tabular-nums;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+        /* Home-screen fullscreen: keep clear of the status bar / home bar.
+           --bottom-padding is the host shell's bottom bar height, when present. */
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        min-height: 2rem;
+      }
+      .wrap {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 48rem;
+        padding: 0 1rem 1.5rem;
+      }
+      header.list-head {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding-top: 0.75rem;
+      }
+      header.list-head h1 {
+        flex: 1;
+        min-width: 0;
+        margin: 0;
+        font-size: 1.875rem;
+        line-height: 1.2;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        height: 2.5rem;
+        padding: 0 1rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--on-accent);
+        font-weight: 500;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      main#list {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+      .retry-row { display: flex; justify-content: center; }
+      .retry-btn {
+        border-radius: 999px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 0.4rem 1.1rem;
+        font-weight: 500;
+      }
+      .empty {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 1.5rem 1.25rem;
+        text-align: center;
+      }
+      .empty .pill-btn { padding: 0 1.25rem; }
+
+      /* --- city card --- */
+      .card {
+        position: relative;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 0.75rem;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+        touch-action: pan-y pinch-zoom;
+      }
+      .card.dragging {
+        border-color: var(--accent);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+        cursor: grabbing;
+      }
+      .card.pressing { border-color: var(--accent); }
+      .card-hit {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        border-radius: var(--radius);
+        transition: background-color 100ms, box-shadow 100ms;
+        outline: none;
+      }
+      .card-hit:active, .card.pressing .card-hit {
+        background: rgba(255, 255, 255, 0.12);
+        box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.2);
+      }
+      .card-hit:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+      .card-top {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        pointer-events: none;
+      }
+      .grip {
+        display: none;
+        pointer-events: auto;
+        position: relative;
+        z-index: 10;
+        margin-left: -0.25rem;
+        height: 2.75rem;
+        width: 2rem;
+        flex-shrink: 0;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        color: var(--dim);
+        cursor: grab;
+        touch-action: none;
+      }
+      .grip:active { cursor: grabbing; }
+      @media (hover: hover) and (pointer: fine) {
+        .grip { display: flex; }
+        .card-sub { padding-left: 2rem; }
+      }
+      .card-name {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+      .card-name .name {
+        font-size: 1.125rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card-name .country {
+        font-size: 0.875rem;
+        color: var(--dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        flex-shrink: 1;
+      }
+      .card-now {
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        flex-shrink: 0;
+      }
+      .card-now .temp { font-size: 1.875rem; font-weight: 300; line-height: 1; }
+      .card-sub { position: relative; pointer-events: none; }
+      .card-meta {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 0.625rem;
+        font-size: 13px;
+        white-space: nowrap;
+        color: var(--dim);
+        overflow: hidden;
+      }
+      @media (min-width: 640px) {
+        .card-meta { gap: 0.75rem; font-size: 0.875rem; }
+      }
+      .card-meta .rain { color: var(--rain); }
+      .card-meta .twoweek { font-size: 0.75rem; }
+      .minibars { margin-top: 0.75rem; display: flex; gap: 3px; }
+      .minibars .col {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .minibars .dotrow { height: 0.75rem; display: flex; align-items: center; }
+      .minibars .dot {
+        width: 6px; height: 6px; border-radius: 999px; background: var(--rain);
+      }
+      .minibars .track { position: relative; height: 2.75rem; width: 100%; }
+      .minibars .bar {
+        position: absolute;
+        left: 50%;
+        width: 5px;
+        transform: translateX(-50%);
+        border-radius: 999px;
+      }
+      .minibars .day {
+        margin-top: 0.25rem;
+        font-size: 10px;
+        line-height: 1;
+        color: var(--dim);
+      }
+      .minibars .day.today { font-weight: 700; color: var(--text); }
+      .minibars .day.sun { color: #f87171; }
+      .minibars .day.sat { color: #38bdf8; }
+
+      /* --- detail --- */
+      .detail { padding-top: 0.75rem; user-select: none; -webkit-user-select: none; }
+      .detail-bar { display: flex; align-items: center; gap: 0.25rem; }
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.125rem;
+        height: 2.5rem;
+        padding: 0 1rem 0 0.5rem;
+        border-radius: 999px;
+        background: var(--surface);
+        font-weight: 500;
+      }
+      .detail-bar .spacer { flex: 1; }
+      .fav-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        height: 2.5rem;
+        padding: 0 1rem;
+        border-radius: 999px;
+        font-weight: 500;
+        background: var(--surface);
+        color: var(--dim);
+      }
+      .fav-btn.on { background: var(--accent); color: var(--on-accent); }
+      .check-dot {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.25rem;
+        height: 1.25rem;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        color: transparent;
+        flex-shrink: 0;
+      }
+      .check-dot.on {
+        background: var(--on-accent);
+        color: var(--accent);
+        border-color: transparent;
+      }
+      .check-dot.big { width: 1.5rem; height: 1.5rem; }
+      .check-dot.big.on { background: var(--accent); color: var(--on-accent); }
+      .detail-head { margin-top: 1rem; text-align: center; }
+      .detail-head h2 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .detail-head h2 .country {
+        margin-left: 0.5rem;
+        font-size: 1rem;
+        font-weight: 400;
+        color: var(--dim);
+      }
+      .detail-head .sub { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .detail-now {
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+      }
+      .detail-now .temp { font-size: 3.75rem; font-weight: 200; line-height: 1; }
+      .detail-today { margin: 0.25rem 0 0; color: var(--dim); }
+      .detail-today .rain { margin-left: 0.75rem; color: var(--rain); }
+      .days {
+        margin-top: 1.5rem;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 0.5rem 0.75rem;
+      }
+      .day-row + .day-row { border-top: 1px solid var(--border); }
+      .day-btn {
+        display: grid;
+        width: 100%;
+        grid-template-columns: 4.6rem 1.375rem 2.7rem 1.7rem minmax(1rem, 1fr) 1.7rem 1rem;
+        align-items: center;
+        column-gap: 0.25rem;
+        padding: 0.625rem 0;
+        text-align: left;
+      }
+      .day-btn .dlabel { font-size: 13px; white-space: nowrap; }
+      .day-btn .dlabel.today { font-weight: 700; }
+      .day-btn .drain { font-size: 0.75rem; white-space: nowrap; color: var(--rain); }
+      .day-btn .dmin { text-align: right; font-weight: 500; white-space: nowrap; }
+      .day-btn .dmax { font-weight: 500; white-space: nowrap; }
+      .day-btn .track {
+        position: relative;
+        height: 6px;
+        min-width: 0;
+        border-radius: 999px;
+        background: var(--surface-2);
+      }
+      .day-btn .fill { position: absolute; height: 100%; border-radius: 999px; }
+      .day-btn .chev { color: var(--dim); transition: transform 150ms; display: flex; }
+      .day-btn .chev.open { transform: rotate(180deg); }
+      .day-detail {
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1.25rem;
+        row-gap: 0.25rem;
+        padding: 0 0 0.75rem 4rem;
+        font-size: 0.875rem;
+        color: var(--dim);
+      }
+      .day-detail .item { display: inline-flex; align-items: center; gap: 0.25rem; }
+      .days .none { padding: 1.5rem 0; text-align: center; color: var(--dim); margin: 0; }
+
+      /* --- add sheet --- */
+      .sheet-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.5);
+      }
+      @media (min-width: 640px) {
+        .sheet-backdrop { align-items: center; }
+      }
+      .sheet {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 32rem;
+        max-height: 85dvh;
+        overflow: hidden;
+        border-radius: 1.5rem 1.5rem 0 0;
+        background: var(--surface);
+        color: var(--text);
+        padding: 1rem 1.25rem max(1.25rem, env(safe-area-inset-bottom, 0px));
+      }
+      @media (min-width: 640px) {
+        .sheet { border-radius: 1.5rem; }
+      }
+      .sheet-head { display: flex; align-items: center; gap: 0.5rem; }
+      .sheet-head h2 { flex: 1; margin: 0; font-size: 1.125rem; font-weight: 700; }
+      .sheet-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.25rem;
+        height: 2.25rem;
+        border-radius: 999px;
+        background: var(--surface-2);
+        flex-shrink: 0;
+      }
+      .search-box {
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        background: var(--surface-2);
+        padding: 0 1rem;
+        color: var(--dim);
+      }
+      .search-box input {
+        height: 2.75rem;
+        min-width: 0;
+        flex: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        font: inherit;
+        font-size: 16px; /* 16px stops iOS Safari zooming on focus */
+        color: var(--text);
+      }
+      .search-box input::placeholder { color: var(--dim); }
+      .sheet-list {
+        margin-top: 0.5rem;
+        min-height: 0;
+        flex: 1;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .sheet-note {
+        padding: 0.75rem 0 0.25rem;
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--dim);
+      }
+      .sheet-msg { padding: 1rem 0; margin: 0; text-align: center; font-size: 0.875rem; color: var(--dim); }
+      .sheet-msg.error { color: #f87171; }
+      .sheet-row {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 0;
+        text-align: left;
+      }
+      .sheet-row:disabled { opacity: 0.5; }
+      .sheet-row .texts { flex: 1; min-width: 0; }
+      .sheet-row .rname {
+        display: block;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sheet-row .rsub {
+        display: block;
+        font-size: 0.875rem;
+        color: var(--dim);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sheet-row .plus { color: var(--accent); flex-shrink: 0; display: flex; }
+      .sheet-done {
+        margin-top: 1rem;
+        width: 100%;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--on-accent);
+        padding: 0.625rem 0;
+        font-weight: 500;
+      }
+      svg.icon { display: block; flex-shrink: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="app"></div>
+    <div id="sheet-root"></div>
+    <script>
+      "use strict";
+      /* Whether — 14-day weather for favorite cities.
+         Favorites and their order live in localStorage; forecasts come
+         straight from the Open-Meteo API in the browser. */
+
+      var STORAGE_KEY = "whether-favorites-v1";
+
+      var REGION_LABELS = {
+        asia: "アジア",
+        oceania: "オセアニア",
+        europe: "ヨーロッパ",
+        mideast_africa: "中東・アフリカ",
+        north_america: "北米",
+        latin_america: "中南米",
+        custom: "マイ都市",
+      };
+
+      // Major cities offered in the add sheet. Coordinates and timezones
+      // verified against the Open-Meteo geocoding API (2026-12-13).
+      var DEFAULT_CITIES = [
+        ["東京", "日本", "asia", 35.6895, 139.69171, "Asia/Tokyo"],
+        ["大阪", "日本", "asia", 34.69379, 135.50107, "Asia/Tokyo"],
+        ["札幌", "日本", "asia", 43.06667, 141.35, "Asia/Tokyo"],
+        ["ソウル", "韓国", "asia", 37.566, 126.9784, "Asia/Seoul"],
+        ["北京", "中国", "asia", 39.9075, 116.39723, "Asia/Shanghai"],
+        ["上海", "中国", "asia", 31.22222, 121.45806, "Asia/Shanghai"],
+        ["台北", "台湾", "asia", 25.05306, 121.52639, "Asia/Taipei"],
+        ["香港", "", "asia", 22.25, 114.16667, "Asia/Hong_Kong"],
+        ["バンコク", "タイ", "asia", 13.75398, 100.50144, "Asia/Bangkok"],
+        ["ダナン", "ベトナム", "asia", 16.06778, 108.22083, "Asia/Ho_Chi_Minh"],
+        ["シンガポール", "シンガポール", "asia", 1.36667, 103.8, "Asia/Singapore"],
+        ["ジャカルタ", "インドネシア", "asia", -6.21462, 106.84513, "Asia/Jakarta"],
+        ["ムンバイ", "インド", "asia", 19.07283, 72.88261, "Asia/Kolkata"],
+        ["シドニー", "オーストラリア", "oceania", -33.86785, 151.20732, "Australia/Sydney"],
+        ["オークランド", "ニュージーランド", "oceania", -36.84853, 174.76349, "Pacific/Auckland"],
+        ["イスタンブール", "トルコ", "europe", 41.01384, 28.94966, "Europe/Istanbul"],
+        ["モスクワ", "ロシア", "europe", 55.75204, 37.61781, "Europe/Moscow"],
+        ["ロンドン", "イギリス", "europe", 51.50853, -0.12574, "Europe/London"],
+        ["パリ", "フランス", "europe", 48.85341, 2.3488, "Europe/Paris"],
+        ["ベルリン", "ドイツ", "europe", 52.52437, 13.41053, "Europe/Berlin"],
+        ["ローマ", "イタリア", "europe", 41.89193, 12.51133, "Europe/Rome"],
+        ["マドリード", "スペイン", "europe", 40.4165, -3.70256, "Europe/Madrid"],
+        ["ドバイ", "アラブ首長国連邦", "mideast_africa", 25.07725, 55.30927, "Asia/Dubai"],
+        ["カイロ", "エジプト", "mideast_africa", 30.06263, 31.24967, "Africa/Cairo"],
+        ["ヨハネスブルグ", "南アフリカ", "mideast_africa", -26.20227, 28.04363, "Africa/Johannesburg"],
+        ["ホノルル", "アメリカ", "north_america", 21.30694, -157.85834, "Pacific/Honolulu"],
+        ["ロサンゼルス", "アメリカ", "north_america", 34.05223, -118.24368, "America/Los_Angeles"],
+        ["サンフランシスコ", "アメリカ", "north_america", 37.77493, -122.41942, "America/Los_Angeles"],
+        ["シカゴ", "アメリカ", "north_america", 41.85003, -87.65005, "America/Chicago"],
+        ["ニューヨーク", "アメリカ", "north_america", 40.71427, -74.00597, "America/New_York"],
+        ["トロント", "カナダ", "north_america", 43.70643, -79.39864, "America/Toronto"],
+        ["メキシコシティ", "メキシコ", "latin_america", 19.42847, -99.12766, "America/Mexico_City"],
+        ["サンパウロ", "ブラジル", "latin_america", -23.5475, -46.63611, "America/Sao_Paulo"],
+        ["ブエノスアイレス", "アルゼンチン", "latin_america", -34.61315, -58.37723, "America/Argentina/Buenos_Aires"],
+      ].map(function (c, i) {
+        return {
+          id: "d" + i, name: c[0], country: c[1], region: c[2],
+          latitude: c[3], longitude: c[4], timezone: c[5],
+        };
+      });
+
+      /* ---------- state ---------- */
+      // favorites: city objects in the user's order (only these are listed).
+      // custom: cities added via search, kept so they stay in the add sheet.
+      var state = loadState();
+      var forecasts = {}; // city id -> forecast object
+      var forecastFailed = false;
+      var selectedId = null;
+      var openDate = null;
+      var sheetOpen = false;
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { favorites: [], custom: [] };
+          var parsed = JSON.parse(raw);
+          return {
+            favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+            custom: Array.isArray(parsed.custom) ? parsed.custom : [],
+          };
+        } catch (e) {
+          return { favorites: [], custom: [] };
+        }
+      }
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { /* storage unavailable: keep working in memory */ }
+      }
+      function isFavorite(id) {
+        return state.favorites.some(function (c) { return c.id === id; });
+      }
+      function sheetCities() {
+        return DEFAULT_CITIES.concat(state.custom);
+      }
+      function toggleFavorite(city) {
+        if (isFavorite(city.id)) {
+          state.favorites = state.favorites.filter(function (c) { return c.id !== city.id; });
+        } else {
+          state.favorites.push({
+            id: city.id, name: city.name, country: city.country, region: city.region,
+            latitude: city.latitude, longitude: city.longitude, timezone: city.timezone,
+          });
+          delete forecastAttempted[city.id];
+        }
+        saveState();
+        render();
+        fetchMissingForecasts();
+      }
+
+      /* ---------- weather helpers ---------- */
+      // WMO weather code -> Japanese label + icon kind (Open-Meteo).
+      function weatherInfo(code) {
+        switch (code) {
+          case 0: return { label: "快晴", kind: "clear" };
+          case 1: return { label: "晴れ", kind: "clear" };
+          case 2: return { label: "晴れ時々くもり", kind: "partly" };
+          case 3: return { label: "くもり", kind: "cloudy" };
+          case 45: case 48: return { label: "霧", kind: "fog" };
+          case 51: case 53: case 55: return { label: "霧雨", kind: "drizzle" };
+          case 56: case 57: return { label: "着氷性の霧雨", kind: "drizzle" };
+          case 61: return { label: "小雨", kind: "rain" };
+          case 63: return { label: "雨", kind: "rain" };
+          case 65: return { label: "大雨", kind: "heavy-rain" };
+          case 66: case 67: return { label: "着氷性の雨", kind: "rain" };
+          case 71: return { label: "小雪", kind: "snow" };
+          case 73: return { label: "雪", kind: "snow" };
+          case 75: return { label: "大雪", kind: "heavy-snow" };
+          case 77: return { label: "霧雪", kind: "snow" };
+          case 80: case 81: return { label: "にわか雨", kind: "rain" };
+          case 82: return { label: "激しいにわか雨", kind: "heavy-rain" };
+          case 85: return { label: "にわか雪", kind: "snow" };
+          case 86: return { label: "にわか雪", kind: "heavy-snow" };
+          case 95: return { label: "雷雨", kind: "thunder" };
+          case 96: case 99: return { label: "雹を伴う雷雨", kind: "hail" };
+          default: return { label: "—", kind: "cloudy" };
+        }
+      }
+      // Temperature -> color on a cold-blue to warm-orange scale.
+      function tempColor(temp) {
+        var stops = [
+          [-15, [96, 165, 250]], [0, [56, 189, 248]], [10, [45, 212, 191]],
+          [20, [250, 204, 21]], [28, [251, 146, 60]], [38, [248, 113, 113]],
+        ];
+        function rgb(c) { return "rgb(" + c[0] + " " + c[1] + " " + c[2] + ")"; }
+        if (temp <= stops[0][0]) return rgb(stops[0][1]);
+        var last = stops[stops.length - 1];
+        if (temp >= last[0]) return rgb(last[1]);
+        for (var i = 1; i < stops.length; i++) {
+          if (temp <= stops[i][0]) {
+            var t0 = stops[i - 1][0], c0 = stops[i - 1][1];
+            var t1 = stops[i][0], c1 = stops[i][1];
+            var f = (temp - t0) / (t1 - t0);
+            return rgb([
+              Math.round(c0[0] + (c1[0] - c0[0]) * f),
+              Math.round(c0[1] + (c1[1] - c0[1]) * f),
+              Math.round(c0[2] + (c1[2] - c0[2]) * f),
+            ]);
+          }
+        }
+        return rgb(last[1]);
+      }
+      function fmtTemp(v) { return v == null ? "—" : Math.round(v) + "°"; }
+      var WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+      function dateInfo(date) {
+        var d = new Date(date + "T00:00:00");
+        var dow = d.getDay();
+        return {
+          label: (d.getMonth() + 1) + "/" + d.getDate() + " " + WEEKDAYS[dow],
+          day: d.getDate(), dow: dow,
+        };
+      }
+      function localTime(timezone, now) {
+        try {
+          return new Intl.DateTimeFormat("ja-JP", {
+            hour: "2-digit", minute: "2-digit", hour12: false, timeZone: timezone,
+          }).format(now);
+        } catch (e) { return ""; }
+      }
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* ---------- icons (inline SVG) ---------- */
+      function uiIcon(name, size) {
+        var paths = {
+          plus: '<path d="M12 5v14M5 12h14"/>',
+          x: '<path d="M18 6 6 18M6 6l12 12"/>',
+          check: '<path d="M20 6 9 17l-5-5"/>',
+          chevronLeft: '<path d="m15 18-6-6 6-6"/>',
+          chevronDown: '<path d="m6 9 6 6 6-6"/>',
+          search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+          grip: '<circle cx="9" cy="12" r="1" fill="currentColor"/><circle cx="9" cy="5" r="1" fill="currentColor"/><circle cx="9" cy="19" r="1" fill="currentColor"/><circle cx="15" cy="12" r="1" fill="currentColor"/><circle cx="15" cy="5" r="1" fill="currentColor"/><circle cx="15" cy="19" r="1" fill="currentColor"/>',
+          droplets: '<path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/>',
+          wind: '<path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>',
+          sunrise: '<path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="M19.07 10.93l-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+          sunset: '<path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="M19.07 10.93l-1.41 1.41"/><path d="M22 22H2"/><path d="m16 6-4 4-4-4"/><path d="M16 18a4 4 0 0 0-8 0"/>',
+        };
+        var sw = name === "check" ? 3 : 2;
+        return '<svg class="icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (paths[name] || "") + "</svg>";
+      }
+
+      // Color weather icons: amber sun, pale-gold moon, slate clouds, blue
+      // rain, icy snow, yellow lightning — filled shapes so each condition
+      // reads by color at a glance, in light and dark mode alike.
+      var CLOUD_PATH = "M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z";
+      function cloudSvg(transform, fill, shade) {
+        fill = fill || "#c3d2e6"; shade = shade || "#93a9c4";
+        return '<g' + (transform ? ' transform="' + transform + '"' : "") + ">" +
+          '<path d="' + CLOUD_PATH + '" fill="' + fill + '" stroke="' + shade + '" stroke-width="1.1"/>' +
+          '<path d="M7.2 17.6h10.3a3.4 3.4 0 0 0 2.9-1.9c-.7 2-2.3 3.3-4.4 3.3H9.6c-1 0-1.9-.5-2.4-1.4Z" fill="' + shade + '" opacity="0.45"/></g>';
+      }
+      function sunSvg(cx, cy, r, rayFrom, rayTo) {
+        var rays = "";
+        for (var i = 0; i < 8; i++) {
+          var a = (i * Math.PI) / 4;
+          rays += '<line x1="' + (cx + Math.cos(a) * rayFrom) + '" y1="' + (cy + Math.sin(a) * rayFrom) +
+            '" x2="' + (cx + Math.cos(a) * rayTo) + '" y2="' + (cy + Math.sin(a) * rayTo) + '"/>';
+        }
+        return '<g stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round">' + rays +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#fbbf24" stroke="#f59e0b" stroke-width="1.2"/>' +
+          '<circle cx="' + (cx - r * 0.32) + '" cy="' + (cy - r * 0.32) + '" r="' + (r * 0.42) + '" fill="#fde68a" stroke="none"/></g>';
+      }
+      function moonSvg(transform) {
+        return '<g' + (transform ? ' transform="' + transform + '"' : "") + ">" +
+          '<path d="M20.2 14.8A8.6 8.6 0 1 1 9.2 3.8a6.9 6.9 0 0 0 11 11Z" fill="#fde68a" stroke="#eab308" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<circle cx="17.6" cy="5.4" r="1.15" fill="#facc15"/>' +
+          '<circle cx="20.4" cy="9" r="0.8" fill="#facc15"/></g>';
+      }
+      function rainSvg(heavy, drizzle) {
+        var xs = heavy ? [6.5, 10.5, 14.5, 18.5] : [7.5, 12, 16.5];
+        var color = heavy ? "#0284c7" : "#38bdf8";
+        var lines = xs.map(function (x) {
+          return '<line x1="' + (x + (drizzle ? 0.5 : 0.9)) + '" y1="' + (drizzle ? 19.6 : 19.2) +
+            '" x2="' + (x - (drizzle ? 0.5 : 0.9)) + '" y2="' + (drizzle ? 21.6 : 22.4) + '"/>';
+        }).join("");
+        return '<g stroke="' + color + '" stroke-width="' + (drizzle ? 1.7 : 2) + '" stroke-linecap="round">' + lines + "</g>";
+      }
+      function snowSvg(heavy) {
+        var flakes = heavy
+          ? [[6.5, 20.6], [10.5, 21.8], [14.5, 20.6], [18.5, 21.8]]
+          : [[7.5, 20.8], [12, 21.9], [16.5, 20.8]];
+        var body = flakes.map(function (p) {
+          var cx = p[0], cy = p[1];
+          return '<g><line x1="' + (cx - 1.5) + '" y1="' + cy + '" x2="' + (cx + 1.5) + '" y2="' + cy + '"/>' +
+            '<line x1="' + (cx - 0.75) + '" y1="' + (cy - 1.3) + '" x2="' + (cx + 0.75) + '" y2="' + (cy + 1.3) + '"/>' +
+            '<line x1="' + (cx + 0.75) + '" y1="' + (cy - 1.3) + '" x2="' + (cx - 0.75) + '" y2="' + (cy + 1.3) + '"/></g>';
+        }).join("");
+        return '<g stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round">' + body + "</g>";
+      }
+      function boltSvg() {
+        return '<path d="M13.2 15.4 9.4 21h2.9l-1.5 2.6 5-5.9h-3l1.7-2.3Z" fill="#facc15" stroke="#eab308" stroke-width="0.9" stroke-linejoin="round"/>';
+      }
+      function weatherIcon(code, isDay, size) {
+        if (isDay == null) isDay = true;
+        var kind = weatherInfo(code).kind;
+        var body = "";
+        if (kind === "clear") body = isDay ? sunSvg(12, 12, 5, 7.4, 9.8) : moonSvg();
+        else if (kind === "partly") {
+          body = (isDay ? sunSvg(8, 8, 3.6, 5.2, 7) : moonSvg("translate(-3.4 -3.8) scale(0.72)")) +
+            cloudSvg("translate(2.6 3.4) scale(0.86)");
+        } else if (kind === "cloudy") {
+          body = cloudSvg("translate(3.2 -2.6) scale(0.78)", "#a8bdd6", "#7e97b5") +
+            cloudSvg("translate(-1.6 2.2) scale(0.92)");
+        } else if (kind === "fog") {
+          body = cloudSvg("translate(0 -3.4) scale(0.94)") +
+            '<g stroke="#8fa3bf" stroke-width="1.9" stroke-linecap="round">' +
+            '<line x1="5" y1="18.6" x2="19" y2="18.6"/><line x1="7.5" y1="21.6" x2="16.5" y2="21.6"/></g>';
+        } else if (kind === "drizzle") body = cloudSvg("translate(0 -3.2) scale(0.94)") + rainSvg(false, true);
+        else if (kind === "rain") body = cloudSvg("translate(0 -3.4) scale(0.94)") + rainSvg(false, false);
+        else if (kind === "heavy-rain") body = cloudSvg("translate(0 -3.4) scale(0.94)", "#a8bdd6", "#7e97b5") + rainSvg(true, false);
+        else if (kind === "snow") body = cloudSvg("translate(0 -3.4) scale(0.94)") + snowSvg(false);
+        else if (kind === "heavy-snow") body = cloudSvg("translate(0 -3.4) scale(0.94)", "#a8bdd6", "#7e97b5") + snowSvg(true);
+        else if (kind === "thunder") {
+          body = cloudSvg("translate(0 -3.4) scale(0.94)", "#a8bdd6", "#7e97b5") + boltSvg() +
+            '<g stroke="#38bdf8" stroke-width="2" stroke-linecap="round">' +
+            '<line x1="6.8" y1="19.2" x2="5.9" y2="22.2"/><line x1="18.8" y1="19.2" x2="17.9" y2="22.2"/></g>';
+        } else if (kind === "hail") {
+          body = cloudSvg("translate(0 -3.4) scale(0.94)", "#a8bdd6", "#7e97b5") + boltSvg() +
+            '<circle cx="6.3" cy="20.4" r="1.35" fill="#bae6fd" stroke="#38bdf8" stroke-width="0.8"/>' +
+            '<circle cx="18.3" cy="20.4" r="1.35" fill="#bae6fd" stroke="#38bdf8" stroke-width="0.8"/>';
+        }
+        return '<svg class="icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + body + "</svg>";
+      }
+
+      /* ---------- forecast fetching (Open-Meteo, from the browser) ---------- */
+      function toForecast(loc) {
+        var daily = loc.daily || {};
+        var dates = daily.time || [];
+        function at(arr, i) { return arr && arr[i] != null ? arr[i] : null; }
+        return {
+          currentTemp: loc.current && loc.current.temperature_2m != null ? loc.current.temperature_2m : null,
+          currentCode: loc.current && loc.current.weather_code != null ? loc.current.weather_code : null,
+          isDay: !loc.current || loc.current.is_day !== 0,
+          days: dates.map(function (date, i) {
+            return {
+              date: date,
+              code: at(daily.weather_code, i),
+              max: at(daily.temperature_2m_max, i),
+              min: at(daily.temperature_2m_min, i),
+              precipProb: at(daily.precipitation_probability_max, i),
+              precipSum: at(daily.precipitation_sum, i),
+              sunrise: at(daily.sunrise, i),
+              sunset: at(daily.sunset, i),
+              windMax: at(daily.wind_speed_10m_max, i),
+            };
+          }),
+        };
+      }
+      var fetching = false;
+      // Cities already attempted: a failed fetch must not retry in a loop.
+      // The retry button (and re-favoriting a city) clears the mark.
+      var forecastAttempted = {};
+      function fetchMissingForecasts() {
+        var missing = state.favorites.filter(function (c) {
+          return !forecasts[c.id] && !forecastAttempted[c.id];
+        });
+        if (missing.length === 0 || fetching) return;
+        fetching = true;
+        missing.forEach(function (c) { forecastAttempted[c.id] = true; });
+        var params = new URLSearchParams({
+          latitude: missing.map(function (c) { return c.latitude; }).join(","),
+          longitude: missing.map(function (c) { return c.longitude; }).join(","),
+          current: "temperature_2m,weather_code,is_day",
+          daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,sunrise,sunset,wind_speed_10m_max",
+          timezone: "auto",
+          forecast_days: "14",
+        });
+        fetch("https://api.open-meteo.com/v1/forecast?" + params.toString())
+          .then(function (res) {
+            if (!res.ok) throw new Error("Open-Meteo returned " + res.status);
+            return res.json();
+          })
+          .then(function (body) {
+            var locations = Array.isArray(body) ? body : [body];
+            if (locations.length !== missing.length) throw new Error("unexpected locations");
+            missing.forEach(function (city, i) {
+              forecasts[city.id] = toForecast(locations[i] || {});
+            });
+            forecastFailed = false;
+          })
+          .catch(function () { forecastFailed = true; })
+          .then(function () {
+            fetching = false;
+            render();
+            // Cities favorited while this request was in flight.
+            fetchMissingForecasts();
+          });
+      }
+
+      /* ---------- rendering ---------- */
+      var app = document.getElementById("app");
+
+      function scaleOf(days) {
+        var lo = Infinity, hi = -Infinity;
+        days.forEach(function (d) {
+          if (d.min != null) lo = Math.min(lo, d.min);
+          if (d.max != null) hi = Math.max(hi, d.max);
+        });
+        if (!isFinite(lo) || !isFinite(hi)) return { lo: 0, hi: 1 };
+        if (hi - lo < 4) { lo -= 2; hi += 2; }
+        return { lo: lo, hi: hi };
+      }
+
+      function miniBarsHtml(days) {
+        var s = scaleOf(days);
+        var span = s.hi - s.lo;
+        var cols = days.map(function (day, i) {
+          var info = dateInfo(day.date);
+          var bottom = day.min != null ? ((day.min - s.lo) / span) * 100 : 0;
+          var height = day.min != null && day.max != null
+            ? Math.max(((day.max - day.min) / span) * 100, 8) : 0;
+          var dayClass = i === 0 ? "day today" : info.dow === 0 ? "day sun" : info.dow === 6 ? "day sat" : "day";
+          return '<div class="col"><div class="dotrow">' +
+            ((day.precipProb || 0) >= 50 ? '<span class="dot"></span>' : "") +
+            '</div><div class="track"><div class="bar" style="bottom:' + bottom + "%;height:" + height +
+            "%;background:linear-gradient(to top," + tempColor(day.min == null ? s.lo : day.min) + "," +
+            tempColor(day.max == null ? s.hi : day.max) + ')"></div></div>' +
+            '<div class="' + dayClass + '">' + info.day + "</div></div>";
+        }).join("");
+        return '<div class="minibars" aria-hidden="true">' + cols + "</div>";
+      }
+
+      function cardHtml(city, now) {
+        var forecast = forecasts[city.id];
+        var today = forecast && forecast.days[0];
+        var periodMax = null, periodMin = null;
+        if (forecast) {
+          forecast.days.forEach(function (d) {
+            if (d.max != null && (periodMax == null || d.max > periodMax)) periodMax = d.max;
+            if (d.min != null && (periodMin == null || d.min < periodMin)) periodMin = d.min;
+          });
+        }
+        var meta = '<span data-clock="' + esc(city.timezone) + '">' + esc(localTime(city.timezone, now)) + "</span>";
+        if (today) {
+          meta += '<span><span style="color:' + tempColor(today.min || 0) + '">' + fmtTemp(today.min) +
+            '</span> / <span style="color:' + tempColor(today.max || 0) + '">' + fmtTemp(today.max) + "</span></span>";
+          if (today.precipProb != null) meta += '<span class="rain">' + today.precipProb + "%</span>";
+        }
+        if (periodMax != null && periodMin != null) {
+          meta += '<span class="twoweek">2W <span style="color:' + tempColor(periodMax) + '">' + fmtTemp(periodMax) +
+            '</span> / <span style="color:' + tempColor(periodMin) + '">' + fmtTemp(periodMin) + "</span></span>";
+        }
+        if (!forecast && forecastFailed) meta += "<span>予報を取得できていません</span>";
+        return '<section class="card" data-city-row data-id="' + esc(city.id) + '">' +
+          '<button type="button" class="card-hit" data-open="' + esc(city.id) + '" aria-label="' +
+            esc(city.name) + 'の14日間の天気を見る"></button>' +
+          '<div class="card-top">' +
+            '<button type="button" class="grip" data-grip="' + esc(city.id) + '" aria-label="' +
+              esc(city.name) + 'を並べ替え（ドラッグ、または上下キー）">' + uiIcon("grip", 18) + "</button>" +
+            '<div class="card-name"><span class="name">' + esc(city.name) + "</span>" +
+              (city.country ? '<span class="country">' + esc(city.country) + "</span>" : "") + "</div>" +
+            '<div class="card-now">' +
+              weatherIcon(forecast ? forecast.currentCode : null, forecast ? forecast.isDay : true, 26) +
+              '<span class="temp">' + fmtTemp(forecast ? forecast.currentTemp : null) + "</span></div>" +
+          "</div>" +
+          '<div class="card-sub"><div class="card-meta">' + meta + "</div>" +
+            (forecast && forecast.days.length > 0 ? miniBarsHtml(forecast.days) : "") +
+          "</div></section>";
+      }
+
+      function listHtml(now) {
+        var html = '<header class="list-head"><h1>' + (now.getMonth() + 1) + "月" + now.getDate() + '日</h1>' +
+          '<button type="button" class="pill-btn" id="add-btn" aria-label="お気に入りに都市を追加">' +
+          uiIcon("plus", 18) + "追加</button></header>";
+        html += '<main id="list">';
+        if (forecastFailed && state.favorites.some(function (c) { return !forecasts[c.id]; })) {
+          html += '<div class="retry-row"><button type="button" class="retry-btn" id="retry-btn">もう一度試す</button></div>';
+        }
+        html += state.favorites.map(function (city) { return cardHtml(city, now); }).join("");
+        if (state.favorites.length === 0) {
+          html += '<div class="empty"><button type="button" class="pill-btn" id="empty-add-btn">' +
+            uiIcon("plus", 18) + "都市を追加</button></div>";
+        }
+        html += "</main>";
+        return html;
+      }
+
+      function detailHtml(city, now) {
+        var forecast = forecasts[city.id];
+        var today = forecast && forecast.days[0];
+        var label = weatherInfo(forecast ? forecast.currentCode : null).label;
+        var days = forecast ? forecast.days : [];
+        var s = scaleOf(days);
+        var span = s.hi - s.lo;
+        var fav = isFavorite(city.id);
+        var html = '<div class="detail"><div class="detail-bar">' +
+          '<button type="button" class="back-btn" id="back-btn">' + uiIcon("chevronLeft", 20) + "一覧</button>" +
+          '<div class="spacer"></div>' +
+          '<button type="button" class="fav-btn' + (fav ? " on" : "") + '" id="fav-btn" aria-pressed="' + fav +
+            '" aria-label="' + esc(city.name) + (fav ? "をお気に入りから外す" : "をお気に入りに追加") + '">' +
+            '<span class="check-dot' + (fav ? " on" : "") + '">' + uiIcon("check", 14) + "</span>お気に入り</button></div>";
+        html += '<div class="detail-head"><h2>' + esc(city.name) +
+          (city.country ? '<span class="country">' + esc(city.country) + "</span>" : "") + "</h2>" +
+          '<p class="sub"><span data-clock="' + esc(city.timezone) + '">' + esc(localTime(city.timezone, now)) +
+          "</span> ・ " + esc(label) + "</p>" +
+          '<div class="detail-now">' +
+            weatherIcon(forecast ? forecast.currentCode : null, forecast ? forecast.isDay : true, 52) +
+            '<span class="temp">' + fmtTemp(forecast ? forecast.currentTemp : null) + "</span></div>";
+        if (today) {
+          html += '<p class="detail-today"><span style="color:' + tempColor(today.min || 0) + '">' + fmtTemp(today.min) +
+            '</span> / <span style="color:' + tempColor(today.max || 0) + '">' + fmtTemp(today.max) + "</span>" +
+            (today.precipProb != null ? '<span class="rain">降水確率 ' + today.precipProb + "%</span>" : "") + "</p>";
+        }
+        html += "</div>";
+        html += '<section class="days" aria-label="' + esc(city.name) + 'の14日間予報">';
+        if (days.length === 0) {
+          html += '<p class="none">予報を取得できていません。</p>';
+        } else {
+          html += days.map(function (day, i) {
+            var info = dateInfo(day.date);
+            var dayLabel = weatherInfo(day.code).label;
+            var open = openDate === day.date;
+            var left = day.min != null ? ((day.min - s.lo) / span) * 100 : 0;
+            var width = day.min != null && day.max != null
+              ? Math.max(((day.max - day.min) / span) * 100, 4) : 0;
+            var row = '<div class="day-row"><button type="button" class="day-btn" data-day="' + esc(day.date) +
+              '" aria-expanded="' + open + '" aria-label="' + esc(info.label + " " + dayLabel + " 最低" + fmtTemp(day.min) + " 最高" + fmtTemp(day.max)) + '">' +
+              '<span class="dlabel' + (i === 0 ? " today" : "") + '">' +
+                (i === 0 ? "今日" : i === 1 ? "明日" : info.label) + "</span>" +
+              weatherIcon(day.code, true, 22) +
+              '<span class="drain">' + (day.precipProb != null && day.precipProb >= 10 ? day.precipProb + "%" : "") + "</span>" +
+              '<span class="dmin" style="color:' + tempColor(day.min == null ? s.lo : day.min) + '">' + fmtTemp(day.min) + "</span>" +
+              '<span class="track"><span class="fill" style="left:' + left + "%;width:" + width +
+                "%;background:linear-gradient(to right," + tempColor(day.min == null ? s.lo : day.min) + "," +
+                tempColor(day.max == null ? s.hi : day.max) + ')"></span></span>' +
+              '<span class="dmax" style="color:' + tempColor(day.max == null ? s.hi : day.max) + '">' + fmtTemp(day.max) + "</span>" +
+              '<span class="chev' + (open ? " open" : "") + '">' + uiIcon("chevronDown", 16) + "</span></button>";
+            if (open) {
+              row += '<div class="day-detail"><span>' + esc(dayLabel) + "</span>";
+              if (day.precipSum != null) {
+                row += '<span class="item"><span style="color:var(--rain);display:flex">' + uiIcon("droplets", 14) +
+                  "</span>降水量 " + day.precipSum + "mm</span>";
+              }
+              if (day.windMax != null) {
+                row += '<span class="item"><span style="color:#38bdf8;display:flex">' + uiIcon("wind", 14) +
+                  "</span>最大風速 " + Math.round(day.windMax) + "km/h</span>";
+              }
+              if (day.sunrise) {
+                row += '<span class="item"><span style="color:#f59e0b;display:flex">' + uiIcon("sunrise", 14) +
+                  "</span>" + esc(day.sunrise.slice(11, 16)) + "</span>";
+              }
+              if (day.sunset) {
+                row += '<span class="item"><span style="color:#f97316;display:flex">' + uiIcon("sunset", 14) +
+                  "</span>" + esc(day.sunset.slice(11, 16)) + "</span>";
+              }
+              row += "</div>";
+            }
+            return row + "</div>";
+          }).join("");
+        }
+        html += "</section></div>";
+        return html;
+      }
+
+      function render() {
+        var now = new Date();
+        var selected = null;
+        if (selectedId) {
+          selected = state.favorites.filter(function (c) { return c.id === selectedId; })[0] || null;
+          if (!selected) selectedId = null;
+        }
+        app.innerHTML = selected ? detailHtml(selected, now) : listHtml(now);
+        bindMain(selected);
+        if (sheetOpen) renderSheetList();
+      }
+
+      function bindMain(selected) {
+        var addBtn = document.getElementById("add-btn");
+        if (addBtn) addBtn.addEventListener("click", openSheet);
+        var emptyBtn = document.getElementById("empty-add-btn");
+        if (emptyBtn) emptyBtn.addEventListener("click", openSheet);
+        var retryBtn = document.getElementById("retry-btn");
+        if (retryBtn) retryBtn.addEventListener("click", function () {
+          forecastFailed = false;
+          forecastAttempted = {};
+          render();
+          fetchMissingForecasts();
+        });
+        if (selected) {
+          document.getElementById("back-btn").addEventListener("click", function () {
+            selectedId = null;
+            openDate = null;
+            render();
+            window.scrollTo(0, 0);
+          });
+          document.getElementById("fav-btn").addEventListener("click", function () {
+            toggleFavorite(selected);
+          });
+          app.querySelectorAll("[data-day]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var date = btn.getAttribute("data-day");
+              openDate = openDate === date ? null : date;
+              render();
+            });
+          });
+          return;
+        }
+        app.querySelectorAll("[data-open]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            if (drag || Date.now() < suppressSelectUntil) return;
+            selectedId = btn.getAttribute("data-open");
+            openDate = null;
+            render();
+            window.scrollTo(0, 0);
+          });
+        });
+        bindCards();
+      }
+
+      // Keep the city clocks current without re-rendering (which would
+      // disturb scrolling, an open sheet, or a drag).
+      setInterval(function () {
+        var now = new Date();
+        document.querySelectorAll("[data-clock]").forEach(function (el) {
+          el.textContent = localTime(el.getAttribute("data-clock"), now);
+        });
+      }, 60000);
+
+      /* ---------- drag reorder ----------
+         Press and hold a card and it lifts after LONG_PRESS_MS, then follows
+         the finger; on PC the grip handle (fine pointer only) starts the
+         drag immediately. The DOM order stays fixed while dragging — the
+         grabbed card follows the pointer with a transform and the others
+         slide aside — because moving the captured node in the DOM drops
+         pointer capture (notably on iOS) and kills the drag after the
+         first swap. The new order is committed and saved on release. */
+      var LONG_PRESS_MS = 320;
+      var PRESS_MOVE_TOLERANCE = 12;
+      var drag = null;   // {id, pointerId, ids, from, to, dy, heights, gap, startY, startScrollTop, lastClientY, settling}
+      var press = null;  // {id, index, pointerId, startX, startY, lastY, el, timer}
+      var suppressSelectUntil = 0;
+      var touchBlock = null;
+      var dragRaf = null;
+      var settleTimer = null;
+
+      function moveInOrder(ids, id, toIndex) {
+        var from = ids.indexOf(id);
+        if (from < 0 || from === toIndex) return ids;
+        var next = ids.slice();
+        next.splice(from, 1);
+        next.splice(toIndex, 0, id);
+        return next;
+      }
+      function slotOffset(d, to) {
+        var offset = 0, i;
+        if (to > d.from) {
+          for (i = d.from + 1; i <= to; i++) offset += (d.heights[i] || 0) + d.gap;
+        } else {
+          for (i = to; i < d.from; i++) offset -= (d.heights[i] || 0) + d.gap;
+        }
+        return offset;
+      }
+      function startTouchBlock() {
+        if (touchBlock) return;
+        touchBlock = function (e) { e.preventDefault(); };
+        document.addEventListener("touchmove", touchBlock, { passive: false });
+      }
+      function stopTouchBlock() {
+        if (!touchBlock) return;
+        document.removeEventListener("touchmove", touchBlock);
+        touchBlock = null;
+      }
+      function applyDragTransforms() {
+        if (!drag) return;
+        var rows = app.querySelectorAll("[data-city-row]");
+        rows.forEach(function (row, index) {
+          if (index === drag.from) {
+            row.style.transform = "translateY(" + drag.dy + "px)";
+            row.style.transition = drag.settling ? "transform 160ms ease" : "";
+            row.style.zIndex = "20";
+            row.style.willChange = "transform";
+            row.classList.add("dragging");
+          } else {
+            var shift = 0;
+            if (drag.from < index && index <= drag.to) shift = -((drag.heights[drag.from] || 0) + drag.gap);
+            else if (drag.to <= index && index < drag.from) shift = (drag.heights[drag.from] || 0) + drag.gap;
+            row.style.transform = "translateY(" + shift + "px)";
+            row.style.transition = "transform 180ms ease";
+          }
+        });
+      }
+      function applyDragY(clientY) {
+        var d = drag;
+        if (!d || d.settling) return;
+        var scrollDelta = window.scrollY - d.startScrollTop;
+        var dy = clientY - d.startY + scrollDelta;
+        // A little overshoot past the first/last slot, so the card keeps
+        // following the finger instead of stopping dead at the ends.
+        dy = Math.max(slotOffset(d, 0) - 24, Math.min(slotOffset(d, d.ids.length - 1) + 24, dy));
+        // Target slot: how many other cards' centers the dragged center passed.
+        var top = 0, center = 0;
+        var centers = d.heights.map(function (h, i) {
+          var c = top + h / 2;
+          if (i === d.from) center = c;
+          top += h + d.gap;
+          return c;
+        });
+        var draggedCenter = center + dy;
+        var to = 0;
+        centers.forEach(function (c, i) {
+          if (i !== d.from && c < draggedCenter) to++;
+        });
+        // Hysteresis near a slot boundary so neighbours don't flicker.
+        if (to !== d.to) {
+          var boundary = to > d.to
+            ? centers[to > d.from ? to : to + 1]
+            : centers[to < d.from ? to : to - 1];
+          if (boundary != null && Math.abs(draggedCenter - boundary) < 6) to = d.to;
+        }
+        d.dy = dy;
+        d.to = to;
+        d.lastClientY = clientY;
+        applyDragTransforms();
+      }
+      function stopDragRaf() {
+        if (dragRaf != null) cancelAnimationFrame(dragRaf);
+        dragRaf = null;
+      }
+      // While dragging near the top/bottom edge, scroll the page so cards
+      // beyond the viewport can be reached; dy tracks the scroll delta.
+      function dragScrollLoop() {
+        var d = drag;
+        if (!d || d.settling) { dragRaf = null; return; }
+        var edge = 80, step = 0;
+        if (d.lastClientY < edge) step = -Math.ceil((edge - d.lastClientY) / 6);
+        else if (d.lastClientY > window.innerHeight - edge) {
+          step = Math.ceil((d.lastClientY - (window.innerHeight - edge)) / 6);
+        }
+        if (step !== 0) {
+          window.scrollBy(0, step);
+          applyDragY(d.lastClientY);
+        }
+        dragRaf = requestAnimationFrame(dragScrollLoop);
+      }
+      function beginDrag(index, clientY, pointerId) {
+        if (state.favorites.length < 2 || drag) return false;
+        var list = document.getElementById("list");
+        if (!list) return false;
+        var rows = list.querySelectorAll("[data-city-row]");
+        if (rows.length !== state.favorites.length) return false;
+        var heights = Array.prototype.map.call(rows, function (row) { return row.offsetHeight; });
+        // offsetTop ignores transforms, so a highlight can't skew the gap.
+        var gap = rows[0] && rows[1]
+          ? Math.max(0, rows[1].offsetTop - rows[0].offsetTop - (heights[0] || 0))
+          : 12;
+        // Installed synchronously, not a frame later: a finger that starts
+        // moving in that gap would lose the gesture to scrolling.
+        startTouchBlock();
+        drag = {
+          id: state.favorites[index].id,
+          pointerId: pointerId,
+          ids: state.favorites.map(function (c) { return c.id; }),
+          from: index, to: index, dy: 0,
+          heights: heights, gap: gap,
+          startY: clientY, startScrollTop: window.scrollY,
+          lastClientY: clientY, settling: false,
+        };
+        applyDragTransforms();
+        stopDragRaf();
+        dragRaf = requestAnimationFrame(dragScrollLoop);
+        return true;
+      }
+      function finishDrag(pointerId) {
+        var d = drag;
+        if (!d || d.pointerId !== pointerId || d.settling) return;
+        stopDragRaf();
+        stopTouchBlock();
+        suppressSelectUntil = Date.now() + 400;
+        if (d.to === d.from) {
+          drag = null;
+          render();
+          return;
+        }
+        var finalOrder = moveInOrder(d.ids, d.id, d.to);
+        // Glide into the slot first, then commit the DOM order and save.
+        d.dy = slotOffset(d, d.to);
+        d.settling = true;
+        applyDragTransforms();
+        settleTimer = setTimeout(function () {
+          settleTimer = null;
+          var byId = {};
+          state.favorites.forEach(function (c) { byId[c.id] = c; });
+          state.favorites = finalOrder.map(function (id) { return byId[id]; }).filter(Boolean);
+          saveState();
+          drag = null;
+          render();
+        }, 170);
+      }
+      // Track the pointer on the window too, in case capture is unavailable.
+      window.addEventListener("pointermove", function (e) {
+        if (drag && e.pointerId === drag.pointerId) applyDragY(e.clientY);
+      });
+      window.addEventListener("pointerup", function (e) {
+        if (drag) finishDrag(e.pointerId);
+      });
+      // A pointercancel mid-drag commits the current target instead of
+      // snapping back: the user already moved the card there.
+      window.addEventListener("pointercancel", function (e) {
+        if (drag) finishDrag(e.pointerId);
+      });
+
+      function clearPress() {
+        if (press) {
+          clearTimeout(press.timer);
+          press.el.classList.remove("pressing");
+        }
+        press = null;
+      }
+      function activatePress() {
+        var p = press;
+        if (!p) return;
+        press = null;
+        p.el.classList.remove("pressing");
+        suppressSelectUntil = Date.now() + 1000;
+        try { p.el.setPointerCapture(p.pointerId); } catch (e) { /* window listeners still track */ }
+        if (beginDrag(p.index, p.lastY, p.pointerId)) {
+          try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) { /* no haptics */ }
+        } else {
+          suppressSelectUntil = 0;
+        }
+      }
+
+      function bindCards() {
+        var rows = app.querySelectorAll("[data-city-row]");
+        rows.forEach(function (row, index) {
+          row.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+          row.addEventListener("pointerdown", function (e) {
+            if (state.favorites.length < 2 || drag || press) return;
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            press = {
+              index: index, pointerId: e.pointerId,
+              startX: e.clientX, startY: e.clientY, lastY: e.clientY,
+              el: row, timer: setTimeout(activatePress, LONG_PRESS_MS),
+            };
+            row.classList.add("pressing");
+          });
+          row.addEventListener("pointermove", function (e) {
+            if (drag && drag.pointerId === e.pointerId) { applyDragY(e.clientY); return; }
+            if (!press || press.pointerId !== e.pointerId) return;
+            press.lastY = e.clientY;
+            // Moved before the long press fired: it's a scroll, not a reorder.
+            if (Math.hypot(e.clientX - press.startX, e.clientY - press.startY) > PRESS_MOVE_TOLERANCE) {
+              clearPress();
+            }
+          });
+          row.addEventListener("pointerup", function (e) {
+            if (press && press.pointerId === e.pointerId) clearPress();
+            finishDrag(e.pointerId);
+          });
+          row.addEventListener("pointercancel", function (e) {
+            if (press && press.pointerId === e.pointerId) clearPress();
+            finishDrag(e.pointerId);
+          });
+          var grip = row.querySelector("[data-grip]");
+          if (grip) {
+            grip.addEventListener("pointerdown", function (e) {
+              e.stopPropagation();
+              if (e.pointerType === "mouse" && e.button !== 0) return;
+              e.preventDefault();
+              try { grip.setPointerCapture(e.pointerId); } catch (err) { /* window listeners still track */ }
+              beginDrag(index, e.clientY, e.pointerId);
+            });
+            grip.addEventListener("pointermove", function (e) {
+              e.stopPropagation();
+              if (drag && drag.pointerId === e.pointerId) applyDragY(e.clientY);
+            });
+            grip.addEventListener("pointerup", function (e) {
+              e.stopPropagation();
+              finishDrag(e.pointerId);
+            });
+            grip.addEventListener("pointercancel", function (e) {
+              e.stopPropagation();
+              finishDrag(e.pointerId);
+            });
+            grip.addEventListener("keydown", function (e) {
+              if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+              if (drag) return;
+              e.preventDefault();
+              var to = index + (e.key === "ArrowUp" ? -1 : 1);
+              if (to < 0 || to >= state.favorites.length) return;
+              var ids = moveInOrder(
+                state.favorites.map(function (c) { return c.id; }),
+                state.favorites[index].id, to);
+              var byId = {};
+              state.favorites.forEach(function (c) { byId[c.id] = c; });
+              state.favorites = ids.map(function (id) { return byId[id]; }).filter(Boolean);
+              saveState();
+              render();
+              var grips = app.querySelectorAll("[data-grip]");
+              if (grips[to]) grips[to].focus();
+            });
+          }
+        });
+      }
+
+      /* ---------- add-city sheet ---------- */
+      var sheetRoot = document.getElementById("sheet-root");
+      var searchQuery = "";
+      var searchResults = null; // null = not searched yet for current query
+      var searchError = false;
+      var searchTimer = null;
+      var searchSeq = 0;
+
+      function openSheet() {
+        sheetOpen = true;
+        searchQuery = "";
+        searchResults = null;
+        searchError = false;
+        sheetRoot.innerHTML =
+          '<div class="sheet-backdrop" id="sheet-backdrop" role="dialog" aria-modal="true" aria-label="お気に入りに都市を追加">' +
+          '<div class="sheet" id="sheet">' +
+            '<div class="sheet-head"><h2>お気に入りに追加</h2>' +
+            '<button type="button" class="sheet-close" id="sheet-close" aria-label="閉じる">' + uiIcon("x", 18) + "</button></div>" +
+            '<label class="search-box">' + uiIcon("search", 18) +
+            '<input id="sheet-search" type="text" aria-label="都市名で検索" placeholder="都市名（日本語・英語）" autocomplete="off" /></label>' +
+            '<div class="sheet-list" id="sheet-list"></div>' +
+            '<button type="button" class="sheet-done" id="sheet-done">完了</button>' +
+          "</div></div>";
+        document.getElementById("sheet-backdrop").addEventListener("click", closeSheet);
+        document.getElementById("sheet").addEventListener("click", function (e) { e.stopPropagation(); });
+        document.getElementById("sheet-close").addEventListener("click", closeSheet);
+        document.getElementById("sheet-done").addEventListener("click", closeSheet);
+        var input = document.getElementById("sheet-search");
+        input.addEventListener("input", function () {
+          searchQuery = input.value;
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(runSearch, 400);
+          renderSheetList();
+        });
+        renderSheetList();
+        input.focus();
+      }
+      function closeSheet() {
+        sheetOpen = false;
+        clearTimeout(searchTimer);
+        sheetRoot.innerHTML = "";
+      }
+      function runSearch() {
+        var q = searchQuery.trim();
+        if (q.length < 2) { searchResults = null; searchError = false; renderSheetList(); return; }
+        var seq = ++searchSeq;
+        var params = new URLSearchParams({ name: q, count: "8", language: "ja", format: "json" });
+        fetch("https://geocoding-api.open-meteo.com/v1/search?" + params.toString())
+          .then(function (res) {
+            if (!res.ok) throw new Error("search failed " + res.status);
+            return res.json();
+          })
+          .then(function (body) {
+            if (seq !== searchSeq || !sheetOpen) return;
+            var seen = {};
+            searchResults = (body.results || [])
+              .filter(function (r) { return r.timezone; })
+              .filter(function (r) {
+                var key = r.name + "|" + (r.country || "") + "|" + r.latitude.toFixed(2) + "|" + r.longitude.toFixed(2);
+                if (seen[key]) return false;
+                seen[key] = true;
+                return true;
+              })
+              .map(function (r) {
+                return {
+                  name: r.name, country: r.country || "", admin1: r.admin1 || "",
+                  latitude: r.latitude, longitude: r.longitude, timezone: r.timezone || "UTC",
+                };
+              });
+            searchError = false;
+            renderSheetList();
+          })
+          .catch(function () {
+            if (seq !== searchSeq || !sheetOpen) return;
+            searchError = true;
+            searchResults = null;
+            renderSheetList();
+          });
+      }
+      function addSearchedCity(r) {
+        var near = function (c) {
+          return Math.abs(c.latitude - r.latitude) < 0.05 && Math.abs(c.longitude - r.longitude) < 0.05;
+        };
+        var existing = sheetCities().filter(near)[0];
+        if (existing) {
+          if (!isFavorite(existing.id)) toggleFavorite(existing);
+        } else {
+          var city = {
+            id: "c" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+            name: r.name, country: r.country, region: "custom",
+            latitude: r.latitude, longitude: r.longitude, timezone: r.timezone,
+          };
+          state.custom.push(city);
+          saveState();
+          toggleFavorite(city);
+        }
+        closeSheet();
+        window.scrollTo(0, 0);
+      }
+      function renderSheetList() {
+        var list = document.getElementById("sheet-list");
+        if (!list) return;
+        var q = searchQuery.trim();
+        if (q.length < 2) {
+          var html = '<p class="sheet-note">チェックでお気に入りを切り替え</p>';
+          html += sheetCities().map(function (city) {
+            var fav = isFavorite(city.id);
+            var sub = [city.country, REGION_LABELS[city.region]].filter(Boolean).join(" ・ ");
+            return '<button type="button" class="sheet-row" data-toggle="' + esc(city.id) + '" aria-pressed="' + fav +
+              '" aria-label="' + esc(city.name) + (fav ? "をお気に入りから外す" : "をお気に入りに追加") + '">' +
+              '<span class="texts"><span class="rname">' + esc(city.name) + '</span>' +
+              '<span class="rsub">' + esc(sub) + "</span></span>" +
+              '<span class="check-dot big' + (fav ? " on" : "") + '">' + uiIcon("check", 16) + "</span></button>";
+          }).join("");
+          list.innerHTML = html;
+          list.querySelectorAll("[data-toggle]").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+              var id = btn.getAttribute("data-toggle");
+              var city = sheetCities().filter(function (c) { return c.id === id; })[0];
+              if (city) toggleFavorite(city); // re-renders list + sheet list
+            });
+          });
+          return;
+        }
+        if (searchError) {
+          list.innerHTML = '<p class="sheet-msg error">検索できませんでした。もう一度お試しください。</p>';
+          return;
+        }
+        if (!searchResults) {
+          list.innerHTML = "";
+          return;
+        }
+        if (searchResults.length === 0) {
+          list.innerHTML = '<p class="sheet-msg">「' + esc(q) + '」に一致する都市がありませんでした。英語名でもお試しください。</p>';
+          return;
+        }
+        list.innerHTML = searchResults.map(function (r, i) {
+          var sub = [r.admin1, r.country].filter(Boolean).join(" ・ ");
+          return '<button type="button" class="sheet-row" data-result="' + i + '" aria-label="' +
+            esc(r.name) + "（" + esc(r.country) + '）をお気に入りに追加">' +
+            '<span class="texts"><span class="rname">' + esc(r.name) + '</span>' +
+            '<span class="rsub">' + esc(sub) + '</span></span>' +
+            '<span class="plus">' + uiIcon("plus", 18) + "</span></button>";
+        }).join("");
+        list.querySelectorAll("[data-result]").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var r = searchResults[Number(btn.getAttribute("data-result"))];
+            if (r) addSearchedCity(r);
+          });
+        });
+      }
+
+      /* ---------- init ---------- */
+      render();
+      fetchMissingForecasts();
+    </script>
+  </body>
+</html>
