@@ -49,10 +49,13 @@
       }
       * { box-sizing: border-box; }
       /* Rubber-band overscroll: pulling past either scroll end stretches
-         and springs back with the native iOS bounce (Safari tab and
-         home-screen fullscreen alike). `contain` keeps that local bounce
-         while stopping the gesture from chaining to the host page or
-         triggering pull-to-refresh; `none` killed the bounce entirely. */
+         and springs back. `contain` keeps that local bounce while stopping
+         the gesture from chaining to the host page; `none` killed the
+         bounce entirely. It also suppresses pull-to-refresh in Chrome,
+         but iOS Safari still starts its pull-to-refresh at the top
+         despite `contain`, so the touch guard in JS below intercepts
+         only that top pull and stretches the page itself instead —
+         motion only, never a refresh. */
       html, body { overscroll-behavior-y: contain; }
       /* Paint the canvas the page color so the area revealed while
          rubber-banding matches the page instead of flashing white. */
@@ -1253,6 +1256,9 @@
         // Installed synchronously, not a frame later: a finger that starts
         // moving in that gap would lose the gesture to scrolling.
         startTouchBlock();
+        // A reorder drag owns the gesture now; drop any rubber-band
+        // stretch so the page itself does not stay offset under it.
+        resetRubberBand();
         drag = {
           id: state.favorites[index].id,
           pointerId: pointerId,
@@ -1399,6 +1405,151 @@
           }
         });
       }
+
+      /* ---------- top rubber band, without pull-to-refresh ----------
+         Pulling down at the very top must only stretch and spring back:
+         no reload, no weather refetch, no loading indicator. The CSS
+         `overscroll-behavior-y: contain` above already gives that in
+         Chrome and keeps the native bounce at the bottom end, but iOS
+         Safari still begins its own pull-to-refresh on a top pull, so
+         this guard intercepts just that gesture: preventDefault stops
+         Safari's refresh before it starts, and a resisted transform on
+         the page provides the stretch instead. Normal scrolling, the
+         bottom-end native bounce, momentum bounce, long-press reorder
+         (reset in beginDrag), pinch zoom (multi-touch cancels), and
+         the add sheet (sheetOpen) are all left untouched. */
+      var rubber = null; // {id, lastY, pull, offset, maxOffset, active}
+      var rubberSpringTimer = null;
+      var suppressClickUntil = 0;
+
+      // iOS-style resistance: the page follows the finger, then lags
+      // further behind the longer the pull.
+      function rubberOffset(pull) {
+        var d = Math.max(window.innerHeight, 1);
+        return (1 - 1 / (pull * 0.55 / d + 1)) * d;
+      }
+      function rubberPullForOffset(offset) {
+        var d = Math.max(window.innerHeight, 1);
+        if (offset <= 0) return 0;
+        if (offset >= d) offset = d - 1;
+        return (d / 0.55) * (offset / (d - offset));
+      }
+      function setRubberOffset(offset) {
+        app.style.transform = offset > 0 ? "translateY(" + offset + "px)" : "";
+        app.style.willChange = offset > 0 ? "transform" : "";
+      }
+      function currentRubberOffset() {
+        var transform = window.getComputedStyle(app).transform;
+        if (!transform || transform === "none") return 0;
+        var parts = transform.match(/matrix\(([^)]+)\)/);
+        if (!parts) return 0;
+        var values = parts[1].split(",").map(Number);
+        return values.length === 6 && isFinite(values[5]) ? Math.max(0, values[5]) : 0;
+      }
+      // Instant clear, e.g. when a reorder drag takes over the gesture.
+      function resetRubberBand() {
+        if (rubber) { rubber.pull = 0; rubber.offset = 0; rubber.active = false; }
+        if (rubberSpringTimer != null) {
+          clearTimeout(rubberSpringTimer);
+          rubberSpringTimer = null;
+        }
+        app.style.transition = "";
+        setRubberOffset(0);
+      }
+      // Release: spring back to rest. Nothing else happens — that is
+      // the whole point of this gesture.
+      function endRubberBand() {
+        if (!rubber) return;
+        var r = rubber;
+        rubber = null;
+        if (r.maxOffset > 8) {
+          // The pull was a stretch, not a tap on whatever is under it.
+          suppressSelectUntil = Date.now() + 400;
+          suppressClickUntil = Date.now() + 400;
+        }
+        if (r.offset <= 0) { setRubberOffset(0); return; }
+        app.style.transition = "transform 320ms cubic-bezier(0.22, 1.36, 0.36, 1)";
+        app.style.transform = "translateY(0px)";
+        app.style.willChange = "transform";
+        if (rubberSpringTimer != null) clearTimeout(rubberSpringTimer);
+        rubberSpringTimer = setTimeout(function () {
+          rubberSpringTimer = null;
+          app.style.transition = "";
+          setRubberOffset(0);
+        }, 340);
+      }
+      document.addEventListener("touchstart", function (e) {
+        if (e.touches.length !== 1) { endRubberBand(); return; }
+        if (sheetOpen || drag) { rubber = null; return; }
+        var touch = e.touches[0];
+        // Grabbing the page mid-spring: continue from where it is
+        // instead of snapping to rest first.
+        var offset = 0;
+        if (rubberSpringTimer != null) {
+          clearTimeout(rubberSpringTimer);
+          rubberSpringTimer = null;
+          offset = currentRubberOffset();
+          app.style.transition = "";
+          setRubberOffset(offset);
+        }
+        rubber = {
+          id: touch.identifier, lastY: touch.clientY,
+          pull: rubberPullForOffset(offset), offset: offset,
+          maxOffset: offset, active: offset > 0.5,
+        };
+      }, { passive: true });
+      document.addEventListener("touchmove", function (e) {
+        if (!rubber) return;
+        if (sheetOpen || drag) { resetRubberBand(); return; }
+        if (e.touches.length !== 1 || e.touches[0].identifier !== rubber.id) {
+          endRubberBand();
+          return;
+        }
+        var y = e.touches[0].clientY;
+        var delta = y - rubber.lastY;
+        rubber.lastY = y;
+        if (!rubber.active) {
+          // Engage only for a downward pull that is already at the top
+          // (including one that scrolled up to the top in this same
+          // gesture); every other move is ordinary scrolling.
+          if (delta <= 0 || window.scrollY > 0) return;
+          rubber.active = true;
+          rubber.pull = 0;
+        }
+        rubber.pull += delta;
+        if (rubber.pull <= 0) {
+          // Pushed back to (or past) the start: hand the gesture back
+          // to native scrolling.
+          rubber.pull = 0;
+          rubber.offset = 0;
+          rubber.active = false;
+          setRubberOffset(0);
+          return;
+        }
+        // Stops Safari's pull-to-refresh from starting; the transform
+        // below is the stretch the user feels instead.
+        e.preventDefault();
+        rubber.offset = rubberOffset(rubber.pull);
+        if (rubber.offset > rubber.maxOffset) rubber.maxOffset = rubber.offset;
+        setRubberOffset(rubber.offset);
+      }, { passive: false });
+      ["touchend", "touchcancel"].forEach(function (type) {
+        document.addEventListener(type, function (e) {
+          if (!rubber) return;
+          for (var i = 0; i < e.changedTouches.length; i++) {
+            if (e.changedTouches[i].identifier === rubber.id) {
+              endRubberBand();
+              return;
+            }
+          }
+        }, { passive: true });
+      });
+      document.addEventListener("click", function (e) {
+        if (Date.now() < suppressClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
 
       /* ---------- add-city sheet ---------- */
       var sheetRoot = document.getElementById("sheet-root");
