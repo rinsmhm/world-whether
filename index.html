@@ -150,7 +150,11 @@
 
       /* --- city card ---
          Each card sits in a .swipe-row: swiping the card left slides it
-         over a red delete button anchored to the row's right edge.
+         over a delete button anchored to the row's right edge. The
+         button uses only the existing palette — the surface one step
+         from the card background, with the trash icon and 削除 label
+         in the regular text color — so it reads as delete without a
+         loud color of its own.
          The wrapper is the reorder-drag row, so the delete button
          travels with the card while dragging. */
       .swipe-row {
@@ -169,18 +173,21 @@
         width: 88px;
         overflow: hidden;
         border-radius: 0 var(--radius) var(--radius) 0;
-        background: #dc2626;
-        color: #ffffff;
-        /* Hidden while closed so the red never peeks out from behind
+        background: var(--surface-2);
+        color: var(--text);
+        /* Hidden while closed so it never peeks out from behind
            the card's rounded corners; shown as soon as it slides. */
         visibility: hidden;
         touch-action: pan-y;
       }
       .swipe-row.swipe-visible .swipe-delete { visibility: visible; }
-      .swipe-row.swipe-full .swipe-delete { background: #b91c1c; }
-      .swipe-delete:focus-visible { box-shadow: inset 0 0 0 2px #ffffff; outline: none; }
+      /* Past the full-swipe threshold the surface steps one shade
+         further (and the label grows, below) to show that releasing
+         now deletes — still only existing palette colors. */
+      .swipe-row.swipe-full .swipe-delete { background: var(--border); }
+      .swipe-delete:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); outline: none; }
       /* Label pinned to the right edge: when a long swipe stretches
-         the red area leftward, the label stays put and readable. */
+         the delete area leftward, the label stays put and readable. */
       .swipe-delete-inner {
         position: absolute;
         top: 0;
@@ -1221,7 +1228,8 @@
       var settleTimer = null;
 
       /* ---------- swipe left to delete ----------
-         A leftward swipe on a card slides it over a red 削除 button:
+         A leftward swipe on a card slides it over a 削除 button
+         (trash icon + label on the neutral surface-2 background):
          release past halfway to the button and it snaps open for a
          tap; swipe far enough (past half the card) and releasing
          deletes outright. Direction is locked after ~10px — mostly
