@@ -2,7 +2,7 @@
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="color-scheme" content="light dark" />
     <title>Whether</title>
     <!-- ホーム画面に追加して全画面アプリとして開くための設定 -->
@@ -27,6 +27,12 @@
         --on-accent: #ffffff;
         --rain: #0284c7;
         --radius: 16px;
+        /* Visible area above the on-screen keyboard, kept in sync from
+           visualViewport in JS. iOS does not shrink the layout viewport
+           (or dvh) for the keyboard, so these are what keep the add
+           sheet's search box and candidates on screen. */
+        --vv-height: 100dvh;
+        --vv-top: 0px;
       }
       @media (prefers-color-scheme: dark) {
         :root {
@@ -376,34 +382,50 @@
       .day-detail .item { display: inline-flex; align-items: center; gap: 0.25rem; }
       .days .none { padding: 1.5rem 0; text-align: center; color: var(--dim); margin: 0; }
 
-      /* --- add sheet --- */
+      /* --- add sheet ---
+         Anchored to the top of the *visible* viewport (visualViewport,
+         synced to --vv-top/--vv-height in JS), not the bottom of the
+         layout viewport: a bottom sheet sits behind the iOS keyboard,
+         hiding the search candidates. The sheet is capped at the
+         visible height, so the candidate list always ends above the
+         keyboard and scrolls within that space. */
       .sheet-backdrop {
         position: fixed;
-        inset: 0;
+        left: 0;
+        right: 0;
+        top: var(--vv-top, 0px);
+        height: var(--vv-height, 100dvh);
         z-index: 30;
         display: flex;
-        align-items: flex-end;
+        align-items: flex-start;
         justify-content: center;
         background: rgba(0, 0, 0, 0.5);
+        padding: calc(env(safe-area-inset-top, 0px) + 0.75rem) 0.75rem 0.75rem;
       }
       @media (min-width: 640px) {
-        .sheet-backdrop { align-items: center; }
+        .sheet-backdrop { align-items: center; padding: 1.5rem; }
       }
       .sheet {
         display: flex;
         flex-direction: column;
         width: 100%;
         max-width: 32rem;
-        max-height: 85dvh;
+        max-height: 100%;
+        min-height: 0;
         overflow: hidden;
-        border-radius: 1.5rem 1.5rem 0 0;
+        border-radius: 1.5rem;
         background: var(--surface);
         color: var(--text);
-        padding: 1rem 1.25rem max(1.25rem, env(safe-area-inset-bottom, 0px));
+        padding: 1rem 1.25rem 1.25rem;
       }
-      @media (min-width: 640px) {
-        .sheet { border-radius: 1.5rem; }
-      }
+      .sheet-head, .search-box, .sheet-done { flex-shrink: 0; }
+      /* Keyboard open: compact the chrome and drop the Done button
+         (the × and backdrop still close) so more candidates fit in
+         the space above the keyboard. */
+      .sheet-backdrop.kb-open .sheet { padding: 0.75rem 1rem; }
+      .sheet-backdrop.kb-open .search-box { margin-top: 0.625rem; }
+      .sheet-backdrop.kb-open .sheet-list { margin-top: 0.25rem; }
+      .sheet-backdrop.kb-open .sheet-done { display: none; }
       .sheet-head { display: flex; align-items: center; gap: 0.5rem; }
       .sheet-head h2 { flex: 1; margin: 0; font-size: 1.125rem; font-weight: 700; }
       .sheet-close {
@@ -444,6 +466,8 @@
         flex: 1;
         overflow-y: auto;
         overscroll-behavior: contain;
+        touch-action: pan-y;
+        -webkit-overflow-scrolling: touch;
       }
       .sheet-note {
         padding: 0.75rem 0 0.25rem;
@@ -1363,6 +1387,34 @@
       var searchTimer = null;
       var searchSeq = 0;
 
+      /* Keep --vv-height/--vv-top equal to the visible viewport so the
+         sheet (top-anchored, capped at that height) and its candidate
+         list stay above the on-screen keyboard. iOS leaves the layout
+         viewport full-height and just covers its lower part, but
+         visualViewport reports the uncovered area and fires resize as
+         the keyboard animates in and out. */
+      function syncVisualViewport() {
+        var vv = window.visualViewport;
+        var height = vv ? vv.height : window.innerHeight;
+        var top = vv ? vv.offsetTop : 0;
+        var root = document.documentElement.style;
+        root.setProperty("--vv-height", height + "px");
+        root.setProperty("--vv-top", top + "px");
+        var backdrop = document.getElementById("sheet-backdrop");
+        if (backdrop) {
+          // A big gap between layout and visible height = keyboard up.
+          // (With interactive-widget=resizes-content the layout shrinks
+          // too, the gap stays small, and no compacting is needed.)
+          backdrop.classList.toggle("kb-open", window.innerHeight - height > 120);
+        }
+      }
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", syncVisualViewport);
+        window.visualViewport.addEventListener("scroll", syncVisualViewport);
+      }
+      window.addEventListener("resize", syncVisualViewport);
+      window.addEventListener("orientationchange", syncVisualViewport);
+
       function openSheet() {
         sheetOpen = true;
         searchQuery = "";
@@ -1374,7 +1426,7 @@
             '<div class="sheet-head"><h2>お気に入りに追加</h2>' +
             '<button type="button" class="sheet-close" id="sheet-close" aria-label="閉じる">' + uiIcon("x", 18) + "</button></div>" +
             '<label class="search-box">' + uiIcon("search", 18) +
-            '<input id="sheet-search" type="text" aria-label="都市名で検索" placeholder="都市名（日本語・英語）" autocomplete="off" /></label>' +
+            '<input id="sheet-search" type="text" aria-label="都市名で検索" placeholder="都市名（日本語・英語）" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" /></label>' +
             '<div class="sheet-list" id="sheet-list"></div>' +
             '<button type="button" class="sheet-done" id="sheet-done">完了</button>' +
           "</div></div>";
@@ -1389,6 +1441,19 @@
           searchTimer = setTimeout(runSearch, 400);
           renderSheetList();
         });
+        // Re-sync as the keyboard animates in/out, in case a
+        // visualViewport resize is missed on some iOS versions.
+        ["focus", "blur"].forEach(function (type) {
+          input.addEventListener(type, function () {
+            syncVisualViewport();
+            setTimeout(syncVisualViewport, 120);
+            setTimeout(syncVisualViewport, 350);
+          });
+        });
+        // Freeze the page behind the sheet so iOS scrolling it to
+        // reveal the input can't move the sheet or its candidates.
+        document.body.style.overflow = "hidden";
+        syncVisualViewport();
         renderSheetList();
         input.focus();
       }
@@ -1396,6 +1461,7 @@
         sheetOpen = false;
         clearTimeout(searchTimer);
         sheetRoot.innerHTML = "";
+        document.body.style.overflow = "";
       }
       function runSearch() {
         var q = searchQuery.trim();
@@ -1479,6 +1545,9 @@
           });
           return;
         }
+        // New candidates start from the top, in the visible area above
+        // the keyboard — not wherever the previous list was scrolled.
+        list.scrollTop = 0;
         if (searchError) {
           list.innerHTML = '<p class="sheet-msg error">検索できませんでした。もう一度お試しください。</p>';
           return;
