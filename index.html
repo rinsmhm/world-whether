@@ -452,8 +452,17 @@
         height: 2.75rem;
         min-width: 0;
         flex: 1;
+        /* Drop the native input chrome entirely: without this, iOS
+           Safari draws the field's own box (its left/right edges show
+           as two stray vertical lines) inside the pill search box. */
+        -webkit-appearance: none;
+        appearance: none;
         background: transparent;
         border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        margin: 0;
         outline: none;
         font: inherit;
         font-size: 16px; /* 16px stops iOS Safari zooming on focus */
