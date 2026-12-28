@@ -48,9 +48,21 @@
         }
       }
       * { box-sizing: border-box; }
-      /* No pull-to-refresh / loading gesture: stop overscroll from chaining.
-         Normal scrolling is otherwise untouched. */
-      html, body { overscroll-behavior-y: none; }
+      /* Rubber-band overscroll: pulling past either scroll end stretches
+         and springs back with the native iOS bounce (Safari tab and
+         home-screen fullscreen alike). `contain` keeps that local bounce
+         while stopping the gesture from chaining to the host page or
+         triggering pull-to-refresh; `none` killed the bounce entirely. */
+      html, body { overscroll-behavior-y: contain; }
+      /* Paint the canvas the page color so the area revealed while
+         rubber-banding matches the page instead of flashing white. */
+      html { background: var(--bg); }
+      @media (hover: none) and (pointer: coarse) {
+        /* Keep the document a hair taller than the screen so it stays
+           scrollable — and can rubber-band at both ends — even when
+           only a favorite or two fits on the list. */
+        body { min-height: calc(100dvh + 1px); }
+      }
       body {
         margin: 0;
         background: var(--bg);
